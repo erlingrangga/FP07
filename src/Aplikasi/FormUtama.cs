@@ -33,6 +33,7 @@ public sealed class FormUtama : Form
             BackColor = SystemColors.Window
         };
 
+        _konten.SizeChanged += (_, _) => PerbaruiLebarLabel();
         Controls.Add(_konten);
         TampilkanHalamanUtama();
     }
@@ -226,12 +227,37 @@ public sealed class FormUtama : Form
         var label = new Label
         {
             AutoSize = true,
-            MaximumSize = new Size(890, 0),
+            MaximumSize = new Size(HitungLebarMaksimumLabel(), 0),
             Text = teks,
             Font = new Font("Segoe UI", ukuran, gaya),
             Margin = new Padding(0, 0, 0, 18)
         };
         _konten.Controls.Add(label);
+    }
+
+    private int HitungLebarMaksimumLabel()
+    {
+        var lebarTersedia = _konten.ClientSize.Width
+            - _konten.Padding.Horizontal
+            - SystemInformation.VerticalScrollBarWidth;
+
+        return Math.Max(1, lebarTersedia);
+    }
+
+    private void PerbaruiLebarLabel()
+    {
+        var lebarMaksimum = HitungLebarMaksimumLabel();
+
+        _konten.SuspendLayout();
+        try
+        {
+            foreach (var label in _konten.Controls.OfType<Label>())
+                label.MaximumSize = new Size(lebarMaksimum, 0);
+        }
+        finally
+        {
+            _konten.ResumeLayout(performLayout: true);
+        }
     }
 
     private void TambahTombol(string teks, Action aksi, int lebar)
