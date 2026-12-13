@@ -67,7 +67,10 @@ public class PenyimpananJsonTests
             var penyimpanan = new PenyimpananJson(folder);
             penyimpanan.Dispose();
 
-            Assert.Throws<ObjectDisposedException>(() => penyimpanan.Muat("uji"));
+            Assert.Throws<ObjectDisposedException>(() =>
+{
+    penyimpanan.Muat("uji");
+});
         }
         finally
         {
