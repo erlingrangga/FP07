@@ -10,7 +10,7 @@
 - Proyek `Logika` dan `Logika.Tests`: `net10.0`.
 - Proyek `Aplikasi` dan `Aplikasi.Tests`: `net10.0-windows` dengan Windows Forms.
 - Untuk pengembangan dan pengujian, gunakan .NET 10 SDK versi stabil. Versi SDK minimum proyek diatur melalui `global.json`.
-- Paket rilis Windows dibuat secara *self-contained* agar pengguna tidak perlu memasang .NET Runtime secara terpisah.
+- Paket rilis Windows dibuat secara *self-contained* sesuai arahan proposal(sepemahaman kami).
 
 ## Tautan
 
