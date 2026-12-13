@@ -6,17 +6,60 @@ namespace Aplikasi.Tests;
 public class PenyimpananJsonTests
 {
     [Fact]
-    public void SimpanLaluMuat_DapatMengembalikanNilaiSetelahObjekDibuatUlang()
+    public void SimpanLaluMuat_DapatMengembalikanProgresSetelahObjekDibuatUlang()
     {
         var folder = BuatFolderSementara();
+        var tanggal = new DateTime(2026, 12, 14, 10, 30, 0);
 
         try
         {
             using (var penyimpanan = new PenyimpananJson(folder))
-                penyimpanan.Simpan("uji.skor", "85");
+                penyimpanan.Simpan(new HasilBelajar(85, new[] { 1, 2 }, tanggal));
 
             using var penyimpananBaru = new PenyimpananJson(folder);
-            Assert.Equal("85", penyimpananBaru.Muat("uji.skor"));
+            var hasil = penyimpananBaru.Muat();
+
+            Assert.NotNull(hasil);
+            Assert.Equal(85, hasil.Skor);
+            Assert.Equal(new[] { 1, 2 }, hasil.LevelSelesai);
+            Assert.Equal(tanggal, hasil.Tanggal);
+        }
+        finally
+        {
+            HapusFolderSementara(folder);
+        }
+    }
+
+
+    [Fact]
+    public void Muat_FormatLamaDariRepositorySebelumnya_MasihDapatDibaca()
+    {
+        var folder = BuatFolderSementara();
+        var jalur = Path.Combine(folder, "progres.json");
+        var tanggal = new DateTime(2026, 12, 12, 9, 0, 0);
+        var dataHasilBelajar = System.Text.Json.JsonSerializer.Serialize(new
+        {
+            Skor = 75.0,
+            LevelSelesai = new[] { 1, 2 },
+            Tanggal = tanggal
+        });
+        var formatLama = System.Text.Json.JsonSerializer.Serialize(
+            new Dictionary<string, string>
+            {
+                ["aljalearn.hasil-belajar.v1"] = dataHasilBelajar
+            });
+
+        try
+        {
+            File.WriteAllText(jalur, formatLama);
+            using var penyimpanan = new PenyimpananJson(folder);
+
+            var hasil = penyimpanan.Muat();
+
+            Assert.NotNull(hasil);
+            Assert.Equal(75, hasil.Skor);
+            Assert.Equal(new[] { 1, 2 }, hasil.LevelSelesai);
+            Assert.Equal(tanggal, hasil.Tanggal);
         }
         finally
         {
@@ -25,14 +68,13 @@ public class PenyimpananJsonTests
     }
 
     [Fact]
-    public void Muat_KunciYangBelumAda_MengembalikanNull()
+    public void Muat_TanpaBerkasProgres_MengembalikanNull()
     {
         var folder = BuatFolderSementara();
-
         try
         {
             using var penyimpanan = new PenyimpananJson(folder);
-            Assert.Null(penyimpanan.Muat("belum-ada"));
+            Assert.Null(penyimpanan.Muat());
         }
         finally
         {
@@ -41,15 +83,18 @@ public class PenyimpananJsonTests
     }
 
     [Fact]
-    public void Konstruktor_DenganJsonRusak_MelemparPenyimpananProgresException()
+    public void Muat_DenganBerkasRusak_MelemparExceptionDanTidakMenghapusBerkas()
     {
         var folder = BuatFolderSementara();
+        var jalur = Path.Combine(folder, "progres.json");
 
         try
         {
-            File.WriteAllText(Path.Combine(folder, "progres.json"), "{data rusak");
-            Assert.Throws<PenyimpananProgresException>(() => new PenyimpananJson(folder));
-            Assert.True(File.Exists(Path.Combine(folder, "progres.json")));
+            File.WriteAllText(jalur, "{data rusak");
+            using var penyimpanan = new PenyimpananJson(folder);
+
+            Assert.Throws<PenyimpananProgresException>(() => { _ = penyimpanan.Muat(); });
+            Assert.True(File.Exists(jalur));
         }
         finally
         {
@@ -67,10 +112,7 @@ public class PenyimpananJsonTests
             var penyimpanan = new PenyimpananJson(folder);
             penyimpanan.Dispose();
 
-            Assert.Throws<ObjectDisposedException>(() =>
-{
-    penyimpanan.Muat("uji");
-});
+            Assert.Throws<ObjectDisposedException>(() => { _ = penyimpanan.Muat(); });
         }
         finally
         {

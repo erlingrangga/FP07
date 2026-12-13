@@ -111,3 +111,43 @@ Satu bagian per anggota. Catat setiap penggunaan AI, termasuk untuk memikirkan i
 - Semua hasil bantuan AI merupakan draf perubahan yang harus dibaca, diperiksa, dan dipahami oleh anggota sebelum di-commit atau dikumpulkan.
 - AI tidak digunakan untuk membuat atau mengarang jawaban wawancara maupun persona.
 - Jangan menyatakan tes lulus sebelum perintah tes benar-benar dijalankan dan hasilnya diperiksa.
+
+### 5. Penyesuaian arsitektur K4/K5/K6 dan integrasi antarmuka (14 Desember 2026)
+- AI: ChatGPT.
+- Prompt ringkas: Membandingkan ZIP terbaru dengan proposal AljaLearn, memperbaiki masalah yang ditemukan pada integrasi `PengelolaLatihan`, dependency injection `IPenyimpanan`, exception jawaban, event antarmuka, implementasi penyimpanan lama, dan dokumentasi. Semua perubahan diminta dicatat dalam bahasa Indonesia pada AI-LOG.md.
+- Acuan proposal: Bagian E1-E2 halaman 6–7, khususnya `Latihan` menggunakan `IPenyimpanan` melalui dependency injection (K4), `JawabanTidakValidException` dan `PenyimpananProgresException` (K5), event `SoalSelesai` yang ditangani form latihan (K6), serta pemisahan logika dari Windows Forms (K7).
+- Keputusan rancangan:
+  - `IPenyimpanan` diubah menjadi kontrak bertipe `Muat(): HasilBelajar?` dan `Simpan(HasilBelajar)` agar `Latihan` dapat menerima interface tersebut secara langsung.
+  - `Latihan` menerima `IPenyimpanan` dan nomor level melalui constructor injection. Setelah seluruh soal selesai, `Latihan` membuat/memperbarui `HasilBelajar` dan menyimpannya melalui interface.
+  - `PenyimpananJson` dan `PenyimpananMemori` menjadi dua implementasi dari kontrak bertipe yang sama. File I/O dan serialisasi tetap berada di proyek `Aplikasi`, bukan di proyek `Logika`.
+  - `PengelolaLatihan` menerima `IPenyimpanan` lalu meneruskannya ke `Latihan`; dengan demikian dependency injection benar-benar diterapkan pada `Latihan` sesuai rancangan proposal.
+  - `FormUtama` dibuat sebagai antarmuka awal yang menggunakan `PengelolaLatihan` dan berlangganan event `SoalSelesai`. Ini merupakan integrasi awal agar alur belajar dapat dicoba, bukan klaim bahwa desain UI akhir sudah lolos uji pengguna.
+- Berkas yang diubah:
+  - `AI-LOG.md`: menambahkan catatan penggunaan AI ini, daftar berkas yang diubah/ditambahkan/dihapus, alasan perubahan, dan batas verifikasi.
+  - `src/Logika/IPenyimpanan.cs`: mengganti kontrak key-value menjadi operasi bertipe untuk memuat dan menyimpan `HasilBelajar`.
+  - `src/Logika/Latihan.cs`: menambahkan dependency `IPenyimpanan` dan nomor level pada konstruktor, menggunakan `JawabanTidakValidException` untuk jawaban kosong/tidak tersedia, serta menyimpan progres setelah seluruh soal selesai. Ditambahkan status `ProgresSudahDisimpan` dan metode `SimpanProgres()` agar penyimpanan dapat dicoba ulang bila gagal.
+  - `src/Logika/PenyimpananMemori.cs`: menyesuaikan implementasi penyimpanan sementara dengan kontrak `HasilBelajar`.
+  - `src/Aplikasi/Services/PenyimpananJson.cs`: menyesuaikan penyimpanan JSON dengan kontrak bertipe, mempertahankan file I/O di proyek `Aplikasi`, menggunakan file sementara sebelum mengganti file progres, menangani file rusak tanpa menghapus file asli, dan tetap menerapkan `IDisposable`.
+  - `src/Aplikasi/Services/PengelolaLatihan.cs`: mengganti ketergantungan pada `PenyimpananProgresRepository` menjadi `IPenyimpanan`, meneruskan dependency tersebut ke konstruktor `Latihan`, dan mencegah latihan baru dimulai bila progres latihan sebelumnya belum berhasil disimpan.
+  - `src/Aplikasi/Program.cs`: menjadi composition root yang memuat bank soal, membuat `PenyimpananJson`, membangun `PengelolaLatihan`, dan membuka `FormUtama`.
+  - `src/Aplikasi/FormUtama.cs`: mengganti form contoh penghitung dengan alur antarmuka awal berbahasa Indonesia: halaman utama/petunjuk, pemilihan level, soal dan pilihan jawaban, umpan balik serta pembahasan melalui event `SoalSelesai`, halaman hasil, dan percobaan ulang penyimpanan bila penyimpanan progres gagal. Tombol memulai latihan baru ditahan sampai progres yang gagal disimpan berhasil dicoba ulang.
+  - `README.md`: memperbarui alur pemakaian, hubungan kelas, dependency injection, status P2-P4 dan K1-K7, serta daftar pekerjaan tersisa agar sesuai dengan implementasi saat ini.
+- Berkas yang ditambahkan:
+  - `src/Logika/JawabanTidakValidException.cs`: exception khusus untuk jawaban yang kosong atau tidak tersedia dalam pilihan.
+  - `tests/Logika.Tests/PenyimpananProgresExceptionTests.cs`: menguji bahwa exception penyimpanan dapat mempertahankan penyebab kesalahan asli (`InnerException`).
+- Berkas pengujian yang diubah:
+  - `tests/Logika.Tests/LatihanTests.cs`: menyesuaikan pembuatan `Latihan` dengan constructor injection; menguji jawaban tidak valid, event `SoalSelesai`, penyimpanan progres saat level selesai, dan pemeliharaan level sebelumnya.
+  - `tests/Logika.Tests/PenyimpananMemoriTests.cs`: menguji pemuatan dan penyimpanan objek `HasilBelajar`.
+  - `tests/Aplikasi.Tests/PengelolaLatihanTests.cs`: menyesuaikan pengujian dengan interface bertipe, menguji progres setelah penyimpanan JSON dibuka ulang, dan memastikan latihan baru ditolak bila penyimpanan progres sebelumnya gagal.
+  - `tests/Aplikasi.Tests/PenyimpananJsonTests.cs`: menyesuaikan pengujian untuk objek `HasilBelajar`, file progres kosong/rusak, `IDisposable`, dan kompatibilitas format JSON lama.
+- Berkas yang dihapus karena tidak lagi digunakan:
+  - `src/Aplikasi/Services/PenyimpananProgresRepository.cs`: perannya tidak diperlukan lagi karena `Latihan` sekarang memakai `IPenyimpanan` secara langsung sesuai rancangan K4.
+  - `tests/Aplikasi.Tests/PenyimpananProgresRepositoryTests.cs`: pengujian khusus repository dihapus bersama kelas repository; pengujian penyimpanan progres dipindahkan ke tes `Latihan`, `PengelolaLatihan`, dan `PenyimpananJson`.
+  - `src/Aplikasi/Services/PenyimpananBerkas.cs`: adapter kerangka lama dihapus karena implementasi aplikasi sekarang menggunakan `PenyimpananJson`.
+  - `src/Logika/Contoh/Penghitung.cs`: contoh penghitung lama dihapus karena `FormUtama` tidak lagi menggunakannya dan kontrak `IPenyimpanan` sekarang menyimpan objek progres.
+- Verifikasi dan batasan:
+  - Pemeriksaan referensi kode dilakukan untuk memastikan tidak ada pemanggilan tersisa ke `PenyimpananProgresRepository`, `PenyimpananBerkas`, atau `Penghitung` pada kode aplikasi dan tes.
+  - Tes otomatis diperbarui/ditambahkan, tetapi pada saat perubahan ini dicatat belum dijalankan dengan .NET 10 SDK. Anggota perlu menjalankan `dotnet restore`, `dotnet build`, dan `dotnet test` pada komputer Windows pengembangan.
+  - Form awal sudah terhubung ke `PengelolaLatihan` dan event `SoalSelesai`, tetapi ukuran layar 1366 x 768, alur interaksi, penyimpanan setelah aplikasi ditutup/dibuka, dan paket rilis tetap harus diuji secara manual.
+  - Bank soal tetap memerlukan validasi guru matematika dan pencocokan edisi/halaman sumber yang benar. Uji coba minimal tiga pengguna sasaran dan minimal tiga perbaikan belum boleh dianggap selesai tanpa bukti nyata.
+- Tinjauan anggota: Perubahan lintas bagian ini harus ditinjau bersama Earlang dan Fayyadh sebelum digabungkan ke pekerjaan mereka. Anggota yang mengumpulkan kode harus mampu menjelaskan constructor injection pada `Latihan`, alur penyimpanan progres, exception jawaban, dan event `SoalSelesai` saat ujian lisan.

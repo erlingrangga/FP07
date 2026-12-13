@@ -1,14 +1,14 @@
 namespace Logika;
 
 /// <summary>
-/// Abstraksi untuk menyimpan dan memuat nilai progres.
-/// Logika hanya mengenal interface ini sehingga tidak bergantung pada berkas atau antarmuka aplikasi.
+/// Kontrak untuk menyimpan dan memuat progres belajar.
+/// Latihan bergantung pada abstraksi ini, bukan pada implementasi JSON atau memori.
 /// </summary>
 public interface IPenyimpanan
 {
-    /// <summary>Mengambil nilai berdasarkan kunci. Mengembalikan null bila kunci belum tersimpan.</summary>
-    string? Muat(string kunci);
+    /// <summary>Memuat progres terakhir, atau null jika belum ada progres.</summary>
+    HasilBelajar? Muat();
 
-    /// <summary>Menyimpan nilai berdasarkan kunci.</summary>
-    void Simpan(string kunci, string nilai);
+    /// <summary>Menyimpan progres belajar yang sudah selesai.</summary>
+    void Simpan(HasilBelajar hasilBelajar);
 }

@@ -1,29 +1,31 @@
 namespace Logika;
 
 /// <summary>
-/// Implementasi IPenyimpanan yang hanya menyimpan data selama objek masih digunakan.
-/// Cocok untuk pengujian tanpa membuat berkas.
+/// Implementasi IPenyimpanan yang hanya menyimpan progres selama objek masih digunakan.
+/// Cocok untuk pengujian dan sesi sementara.
 /// </summary>
 public class PenyimpananMemori : IPenyimpanan
 {
-    private readonly Dictionary<string, string> _data = new();
+    private HasilBelajar? _hasilBelajar;
 
-    public string? Muat(string kunci)
+    public HasilBelajar? Muat()
     {
-        ValidasiKunci(kunci);
-        return _data.TryGetValue(kunci, out var nilai) ? nilai : null;
+        if (_hasilBelajar is null)
+            return null;
+
+        return new HasilBelajar(
+            _hasilBelajar.Skor,
+            _hasilBelajar.LevelSelesai,
+            _hasilBelajar.Tanggal);
     }
 
-    public void Simpan(string kunci, string nilai)
+    public void Simpan(HasilBelajar hasilBelajar)
     {
-        ValidasiKunci(kunci);
-        ArgumentNullException.ThrowIfNull(nilai);
-        _data[kunci] = nilai;
-    }
+        ArgumentNullException.ThrowIfNull(hasilBelajar);
 
-    private static void ValidasiKunci(string kunci)
-    {
-        if (string.IsNullOrWhiteSpace(kunci))
-            throw new ArgumentException("Kunci penyimpanan tidak boleh kosong.", nameof(kunci));
+        _hasilBelajar = new HasilBelajar(
+            hasilBelajar.Skor,
+            hasilBelajar.LevelSelesai,
+            hasilBelajar.Tanggal);
     }
 }

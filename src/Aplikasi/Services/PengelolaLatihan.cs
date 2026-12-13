@@ -1,98 +1,66 @@
-
 using Logika;
 
 namespace Aplikasi.Services;
 
 /// <summary>
-/// Menghubungkan bank soal, proses latihan, dan penyimpanan progres.
+/// Menyiapkan latihan berdasarkan bank soal dan memberikan IPenyimpanan kepada Latihan
+/// melalui constructor injection. Penyimpanan hasil dikerjakan oleh Latihan saat level selesai.
 /// </summary>
 public sealed class PengelolaLatihan
 {
     private readonly BankSoal _bankSoal;
-    private readonly PenyimpananProgresRepository _repository;
-
+    private readonly IPenyimpanan _penyimpanan;
     private Latihan? _latihanAktif;
-    private int _levelAktif;
 
-    public PengelolaLatihan(
-        BankSoal bankSoal,
-        PenyimpananProgresRepository repository)
+    public PengelolaLatihan(BankSoal bankSoal, IPenyimpanan penyimpanan)
     {
-        _bankSoal = bankSoal
-            ?? throw new ArgumentNullException(nameof(bankSoal));
-
-        _repository = repository
-            ?? throw new ArgumentNullException(nameof(repository));
+        _bankSoal = bankSoal ?? throw new ArgumentNullException(nameof(bankSoal));
+        _penyimpanan = penyimpanan ?? throw new ArgumentNullException(nameof(penyimpanan));
     }
 
     public Latihan? LatihanAktif => _latihanAktif;
-
-    public HasilBelajar? Progres => _repository.Muat();
+    public HasilBelajar? Progres => _penyimpanan.Muat();
 
     /// <summary>Memulai latihan berdasarkan tingkat kesulitan.</summary>
     public Latihan Mulai(string tingkatKesulitan)
     {
+        if (string.IsNullOrWhiteSpace(tingkatKesulitan))
+            throw new ArgumentException("Tingkat kesulitan harus diisi.", nameof(tingkatKesulitan));
+
         if (_latihanAktif is not null && !_latihanAktif.Selesai)
-            throw new InvalidOperationException(
-                "Selesaikan latihan yang sedang berlangsung terlebih dahulu.");
+            throw new InvalidOperationException("Selesaikan latihan yang sedang berlangsung terlebih dahulu.");
+
+        if (_latihanAktif is not null && !_latihanAktif.ProgresSudahDisimpan)
+            throw new InvalidOperationException("Simpan progres latihan sebelumnya terlebih dahulu.");
 
         var (namaLevel, nomorLevel) = tingkatKesulitan.Trim().ToLowerInvariant() switch
         {
             "easy" or "mudah" => ("Mudah", 1),
             "medium" or "sedang" => ("Sedang", 2),
             "hard" or "sulit" => ("Sulit", 3),
-            _ => throw new ArgumentException(
-                "Tingkat kesulitan harus Easy, Medium, atau Hard.",
-                nameof(tingkatKesulitan))
+            _ => throw new ArgumentException("Tingkat kesulitan harus Mudah, Sedang, atau Sulit.", nameof(tingkatKesulitan))
         };
 
         var daftarSoal = _bankSoal.BuatSoal(namaLevel);
-
-        _latihanAktif = new Latihan(daftarSoal);
-        _levelAktif = nomorLevel;
-
+        _latihanAktif = new Latihan(daftarSoal, _penyimpanan, nomorLevel);
         return _latihanAktif;
     }
 
-    /// <summary>Memeriksa jawaban pengguna.</summary>
     public bool Jawab(string jawaban)
     {
         PastikanLatihanAktif();
         return _latihanAktif!.Jawab(jawaban);
     }
 
-    /// <summary>Berpindah soal dan menyimpan progres jika latihan selesai.</summary>
     public void Lanjutkan()
     {
         PastikanLatihanAktif();
-
         _latihanAktif!.Lanjutkan();
-
-        if (_latihanAktif.Selesai)
-            SimpanProgres();
-    }
-
-    private void SimpanProgres()
-    {
-        var hasilSebelumnya = _repository.Muat();
-
-        var hasilBaru = hasilSebelumnya is null
-            ? new HasilBelajar(
-                _latihanAktif!.Skor,
-                _levelAktif,
-                DateTime.Now)
-            : hasilSebelumnya.Perbarui(
-                _latihanAktif!.Skor,
-                _levelAktif,
-                DateTime.Now);
-
-        _repository.Simpan(hasilBaru);
     }
 
     private void PastikanLatihanAktif()
     {
         if (_latihanAktif is null)
-            throw new InvalidOperationException(
-                "Belum ada latihan yang dimulai.");
+            throw new InvalidOperationException("Belum ada latihan yang dimulai.");
     }
 }

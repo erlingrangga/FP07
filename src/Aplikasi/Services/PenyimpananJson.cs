@@ -1,19 +1,24 @@
-using System.Diagnostics;
+using System.Text;
 using System.Text.Json;
 using Logika;
 
 namespace Aplikasi.Services;
 
 /// <summary>
-/// Implementasi IPenyimpanan menggunakan berkas JSON lokal di folder %AppData%\AljaLearn.
-/// Kelas ini berada di proyek Aplikasi agar proyek Logika tidak bergantung pada sistem berkas (K7).
+/// Implementasi IPenyimpanan dengan satu berkas JSON lokal di %AppData%\AljaLearn.
+/// Diletakkan di proyek Aplikasi agar proyek Logika tidak mengakses sistem berkas (K7).
 /// </summary>
 public sealed class PenyimpananJson : IPenyimpanan, IDisposable
 {
-    private readonly string _jalur;
+    private readonly string _jalurBerkas;
     private readonly object _gerbang = new();
-    private Dictionary<string, string> _data;
     private bool _sudahDibuang;
+
+    private static readonly JsonSerializerOptions OpsiJson = new()
+    {
+        WriteIndented = true,
+        PropertyNameCaseInsensitive = true
+    };
 
     /// <summary>Menggunakan lokasi standar %AppData%\AljaLearn\progres.json.</summary>
     public PenyimpananJson()
@@ -23,68 +28,78 @@ public sealed class PenyimpananJson : IPenyimpanan, IDisposable
     {
     }
 
-    /// <summary>Menggunakan folder khusus, terutama untuk pengujian.</summary>
+    /// <summary>Konstruktor dengan folder khusus, terutama untuk pengujian.</summary>
     public PenyimpananJson(string folder)
     {
         if (string.IsNullOrWhiteSpace(folder))
             throw new ArgumentException("Folder penyimpanan tidak boleh kosong.", nameof(folder));
 
-        _jalur = Path.Combine(folder, "progres.json");
+        var folderLengkap = Path.GetFullPath(folder);
+        _jalurBerkas = Path.Combine(folderLengkap, "progres.json");
 
         try
         {
-            Directory.CreateDirectory(folder);
-            _data = BacaBerkas();
-        }
-        catch (PenyimpananProgresException)
-        {
-            throw;
+            Directory.CreateDirectory(folderLengkap);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            throw new PenyimpananProgresException("Folder progres AljaLearn tidak dapat dibuka.", ex);
+            throw new PenyimpananProgresException("Folder progres AljaLearn tidak dapat dibuat atau diakses.", ex);
         }
     }
 
-    /// <inheritdoc />
-    public string? Muat(string kunci)
+    public HasilBelajar? Muat()
     {
-        ValidasiKunci(kunci);
-
-        lock (_gerbang)
-        {
-            PastikanBelumDibuang();
-            return _data.TryGetValue(kunci, out var nilai) ? nilai : null;
-        }
-    }
-
-    /// <inheritdoc />
-    public void Simpan(string kunci, string nilai)
-    {
-        ValidasiKunci(kunci);
-        ArgumentNullException.ThrowIfNull(nilai);
-
         lock (_gerbang)
         {
             PastikanBelumDibuang();
 
-            // Salinan dibuat terlebih dahulu agar data di memori tidak berubah bila penulisan gagal.
-            var dataBaru = new Dictionary<string, string>(_data)
-            {
-                [kunci] = nilai
-            };
-            var jalurSementara = _jalur + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            if (!File.Exists(_jalurBerkas))
+                return null;
 
             try
             {
-                var json = JsonSerializer.Serialize(dataBaru, OpsiJson);
-                File.WriteAllText(jalurSementara, json);
-                File.Move(jalurSementara, _jalur, overwrite: true);
-                _data = dataBaru;
+                var json = File.ReadAllText(_jalurBerkas, Encoding.UTF8);
+                var data = BacaData(json);
+                if (data is null)
+                    throw new JsonException("Isi berkas progres kosong atau tidak sesuai format.");
+
+                return new HasilBelajar(data.Skor, data.LevelSelesai, data.Tanggal);
+            }
+            catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException or ArgumentException)
+            {
+                throw new PenyimpananProgresException(
+                    "Berkas progres.json rusak atau tidak dapat dibaca. Berkas asli tidak dihapus.", ex);
+            }
+        }
+    }
+
+    public void Simpan(HasilBelajar hasilBelajar)
+    {
+        ArgumentNullException.ThrowIfNull(hasilBelajar);
+
+        lock (_gerbang)
+        {
+            PastikanBelumDibuang();
+
+            var data = new HasilBelajarData
+            {
+                Skor = hasilBelajar.Skor,
+                LevelSelesai = hasilBelajar.LevelSelesai.ToList(),
+                Tanggal = hasilBelajar.Tanggal
+            };
+
+            var json = JsonSerializer.Serialize(data, OpsiJson);
+            var jalurSementara = _jalurBerkas + "." + Guid.NewGuid().ToString("N") + ".tmp";
+
+            try
+            {
+                File.WriteAllText(jalurSementara, json, new UTF8Encoding(false));
+                File.Move(jalurSementara, _jalurBerkas, overwrite: true);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                throw new PenyimpananProgresException("Progres AljaLearn gagal disimpan. Data sebelumnya tetap dipertahankan.", ex);
+                throw new PenyimpananProgresException(
+                    "Progres AljaLearn gagal disimpan. Berkas progres sebelumnya tetap dipertahankan.", ex);
             }
             finally
             {
@@ -93,7 +108,7 @@ public sealed class PenyimpananJson : IPenyimpanan, IDisposable
         }
     }
 
-    /// <summary>Menandai objek tidak dapat digunakan lagi.</summary>
+    /// <summary>Menutup penggunaan objek penyimpanan; operasi berikutnya akan ditolak.</summary>
     public void Dispose()
     {
         lock (_gerbang)
@@ -102,36 +117,27 @@ public sealed class PenyimpananJson : IPenyimpanan, IDisposable
         }
     }
 
-    private Dictionary<string, string> BacaBerkas()
+    private static HasilBelajarData? BacaData(string json)
     {
-        if (!File.Exists(_jalur))
-            return new Dictionary<string, string>();
+        using var dokumen = JsonDocument.Parse(json);
+        var akar = dokumen.RootElement;
 
-        try
+        // Membaca format progres langsung yang digunakan versi sekarang.
+        if (akar.ValueKind == JsonValueKind.Object &&
+            (akar.TryGetProperty("skor", out _) || akar.TryGetProperty("Skor", out _)))
         {
-            var json = File.ReadAllText(_jalur);
-            var data = JsonSerializer.Deserialize<Dictionary<string, string>>(json, OpsiJson);
-            if (data is null || data.Any(item => string.IsNullOrWhiteSpace(item.Key) || item.Value is null))
-                throw new JsonException("Struktur data progres tidak sesuai.");
-
-            return data;
+            return akar.Deserialize<HasilBelajarData>(OpsiJson);
         }
-        catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
+
+        // Kompatibilitas dengan format lama: dictionary berisi JSON hasil belajar.
+        if (akar.ValueKind == JsonValueKind.Object &&
+            akar.TryGetProperty("aljalearn.hasil-belajar.v1", out var nilaiLama) &&
+            nilaiLama.ValueKind == JsonValueKind.String)
         {
-            throw new PenyimpananProgresException(
-                "Berkas progres.json rusak atau tidak dapat dibaca. Berkas asli tidak dihapus.", ex);
+            return JsonSerializer.Deserialize<HasilBelajarData>(nilaiLama.GetString()!, OpsiJson);
         }
-    }
 
-    private static readonly JsonSerializerOptions OpsiJson = new()
-    {
-        WriteIndented = true
-    };
-
-    private static void ValidasiKunci(string kunci)
-    {
-        if (string.IsNullOrWhiteSpace(kunci))
-            throw new ArgumentException("Kunci penyimpanan tidak boleh kosong.", nameof(kunci));
+        throw new JsonException("Struktur berkas progres tidak dikenali.");
     }
 
     private void PastikanBelumDibuang()
@@ -148,8 +154,7 @@ public sealed class PenyimpananJson : IPenyimpanan, IDisposable
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            // Kegagalan membersihkan berkas sementara tidak boleh menutupi error penyimpanan utama.
-            Debug.WriteLine($"Berkas sementara tidak dapat dihapus: {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"Berkas sementara tidak dapat dihapus: {ex.Message}");
         }
     }
 }

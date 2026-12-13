@@ -5,27 +5,33 @@ namespace Logika.Tests;
 public class PenyimpananMemoriTests
 {
     [Fact]
-    public void SimpanLaluMuat_MengembalikanNilaiYangSama()
+    public void Muat_TanpaProgres_MengembalikanNull()
     {
         var penyimpanan = new PenyimpananMemori();
-        penyimpanan.Simpan("skor", "90");
 
-        Assert.Equal("90", penyimpanan.Muat("skor"));
+        Assert.Null(penyimpanan.Muat());
     }
 
     [Fact]
-    public void Muat_KunciYangBelumAda_MengembalikanNull()
+    public void SimpanLaluMuat_MengembalikanProgresYangSama()
     {
         var penyimpanan = new PenyimpananMemori();
+        var tanggal = new DateTime(2026, 12, 14);
+        penyimpanan.Simpan(new HasilBelajar(90, new[] { 1, 3 }, tanggal));
 
-        Assert.Null(penyimpanan.Muat("belum-ada"));
+        var hasil = penyimpanan.Muat();
+
+        Assert.NotNull(hasil);
+        Assert.Equal(90, hasil.Skor);
+        Assert.Equal(new[] { 1, 3 }, hasil.LevelSelesai);
+        Assert.Equal(tanggal, hasil.Tanggal);
     }
 
     [Fact]
-    public void Simpan_DenganKunciKosong_MelemparArgumentException()
+    public void Simpan_NilaiNull_MelemparArgumentNullException()
     {
         var penyimpanan = new PenyimpananMemori();
 
-        Assert.Throws<ArgumentException>(() => penyimpanan.Simpan(" ", "nilai"));
+        Assert.Throws<ArgumentNullException>(() => penyimpanan.Simpan(null!));
     }
 }

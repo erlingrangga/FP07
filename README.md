@@ -10,7 +10,7 @@
 - Proyek `Logika` dan `Logika.Tests`: `net10.0`.
 - Proyek `Aplikasi` dan `Aplikasi.Tests`: `net10.0-windows` dengan Windows Forms.
 - Untuk pengembangan dan pengujian, gunakan .NET 10 SDK versi stabil. Versi SDK minimum proyek diatur melalui `global.json`.
-- Paket rilis Windows dibuat secara *self-contained* agar pengguna tidak perlu memasang .NET Runtime secara terpisah.
+- Paket rilis Windows dibuat secara *self-contained* sesuai arahan proposal(sepemahaman kami).
 
 ## Tautan
 
@@ -34,7 +34,7 @@
 - Mata pelajaran dan jenjang: Matematika, SMP kelas 7 — materi aljabar dasar.
 - Tujuan belajar: Siswa dapat mengenali variabel dan menyelesaikan operasi dasar aljabar; mengerjakan soal dengan tingkat kesulitan bertahap; serta memahami kesalahan dan proses penyelesaian melalui pembahasan.
 - Cakupan materi (dan sumber rujukannya): Konsep dasar aljabar, variabel, operasi bentuk aljabar, penyederhanaan, dan soal cerita. Sumber rujukan: Buku Matematika SMP/MTs Kelas VII dari Kemendikbud dan materi bentuk aljabar kelas VII.
-- Cara menjalankan dan memakai: Jalankan aplikasi pada komputer Windows. Alur penggunaan yang dituju adalah memilih mulai belajar, menentukan tingkat kesulitan, membaca soal, memilih jawaban, mempelajari pembahasan, lalu melihat skor dan perkembangan belajar. **Catatan:** pada snapshot kode saat ini, layar aplikasi masih berupa form contoh dengan tombol “Tambah”; alur belajar tersebut belum tersambung ke antarmuka akhir.
+- Cara menjalankan dan memakai: Jalankan aplikasi pada komputer Windows. Pilih **Mulai Belajar**, tentukan tingkat kesulitan, baca soal, lalu pilih satu jawaban. Setelah menjawab, baca umpan balik dan pembahasan. Tekan **Soal Berikutnya** sampai latihan selesai untuk melihat skor dan menyimpan progres. Implementasi antarmuka awal sudah terhubung dengan `PengelolaLatihan`; pengujian tampilan pada komputer pengguna masih perlu dilakukan.
 
 ## Materi soal dan sumber
 
@@ -46,7 +46,7 @@ Sumber rujukan yang direncanakan sesuai proposal adalah **Buku Matematika SMP/MT
 
 Progres disimpan secara lokal melalui `IPenyimpanan`. Implementasi JSON berada di proyek `Aplikasi` agar proyek `Logika` tidak bergantung pada sistem berkas (K7). Lokasi default berkas adalah `%AppData%\AljaLearn\progres.json`. Data yang disimpan adalah skor terakhir, daftar level yang telah diselesaikan, dan tanggal pengerjaan. Tidak ada nama, akun, atau data pribadi yang disimpan.
 
-`PenyimpananProgresRepository` menjadi penghubung antara objek `HasilBelajar` dan `IPenyimpanan`. Pengembang UI/Logika perlu memanggil repository ini ketika satu level selesai agar progres latihan sesungguhnya tercatat.
+`Latihan` menerima `IPenyimpanan` melalui constructor injection. Setelah seluruh soal pada satu level selesai, `Latihan` membuat atau memperbarui `HasilBelajar`, lalu menyimpannya melalui interface tersebut. `PenyimpananJson` menyimpan progres ke berkas lokal, sedangkan `PenyimpananMemori` digunakan untuk pengujian atau penyimpanan sementara. Implementasi file dan serialisasi berada di proyek `Aplikasi`, bukan di proyek `Logika`.
 
 ## Rancangan
 
@@ -69,7 +69,12 @@ classDiagram
 
     class Latihan {
         kumpulanSoal
+        IPenyimpanan
+        levelAktif
         SoalSelesai
+        Jawab()
+        Lanjutkan()
+        SimpanProgres()
     }
 
     class HasilBelajar {
@@ -79,6 +84,8 @@ classDiagram
 
     class IPenyimpanan {
         <<interface>>
+        Muat()
+        Simpan(HasilBelajar)
     }
 
     IPenyimpanan <|.. PenyimpananJson
@@ -88,8 +95,14 @@ classDiagram
     Latihan --> HasilBelajar
     Latihan --> IPenyimpanan
 
-    class FormLatihan
-    FormLatihan --> Latihan
+    class PengelolaLatihan
+    PengelolaLatihan --> BankSoal
+    PengelolaLatihan --> Latihan
+    PengelolaLatihan --> IPenyimpanan
+
+    class FormUtama
+    FormUtama --> PengelolaLatihan
+    FormUtama ..> SoalSelesaiEventArgs
 ```
 
 ## Cara menjalankan (untuk pengembang)
@@ -114,22 +127,26 @@ Isi dengan `selesai`, `sebagian`, atau `belum`.
 | ID | Persyaratan | Status | Catatan |
 |---|---|---|---|
 | P1 | Isi pembelajaran | sebagian | Sudah ada 30 soal draf dalam tiga level; validasi guru dan pencocokan edisi/halaman sumber masih diperlukan. |
-| P2 | Umpan balik dan progres terlihat | sebagian | Pembahasan tersedia di bank soal; tampilan umpan balik masih perlu dihubungkan oleh pengembang UI. |
-| P3 | Dapat dijalankan dan mudah dipakai | belum | Formulir saat ini masih berupa kerangka contoh; tampilan akhir dan paket rilis belum diverifikasi. |
-| P4 | Progres tersimpan | sebagian | Penyimpanan JSON dan repository tersedia; alur `Latihan` ke repository belum dihubungkan. |
+| P2 | Umpan balik dan progres terlihat | sebagian | Form awal menampilkan benar/salah, pembahasan, skor, dan level selesai; perlu uji tampilan serta alur pada pengguna sasaran. |
+| P3 | Dapat dijalankan dan mudah dipakai | sebagian | Form awal sudah terhubung dengan `PengelolaLatihan`; uji resolusi 1366 x 768 dan paket rilis mandiri masih diperlukan. |
+| P4 | Progres tersimpan | sebagian | `Latihan` menerima `IPenyimpanan` dan menyimpan hasil ketika level selesai; uji tutup-buka aplikasi pada paket rilis masih diperlukan. |
 | P5 | Privasi dan etika | sebagian | Penyimpanan lokal tidak meminta identitas; pemeriksaan akhir seluruh produk belum dilakukan. |
 | P6 | Uji coba pengguna nyata | belum | Bukti uji coba tiga pengguna dan minimal tiga perbaikan belum tersedia di repo. |
 | P7 | Panduan singkat | sebagian | README memuat cakupan materi dan cara memakai secara ringkas; perlu diperbarui setelah UI/rilis final. |
-| K1-K5 | Enkapsulasi, komposisi/pewarisan, polimorfisme, abstract/interface/DI, exception/life cycle | sebagian | Model progres, dua implementasi `IPenyimpanan`, exception penyimpanan, dan `IDisposable` ditambahkan; integrasi K4/K5 dengan `Latihan` dan exception jawaban masih perlu diselesaikan tim. |
-| K6 | Event | sebagian | Event `SoalSelesai` sudah ada di `Latihan`; langganan dari UI masih perlu dipastikan. |
-| K7 | Logika murni | sebagian | Akses file JSON dipindahkan ke proyek `Aplikasi`; pemeriksaan akhir seluruh proyek masih diperlukan. |
+| K1 | Enkapsulasi | sebagian | `Soal` dan `HasilBelajar` memakai data privat serta akses melalui properti; perlu ditinjau saat demo kode. |
+| K2 | Komposisi dan pewarisan | sebagian | `Latihan` memiliki kumpulan `Soal`; tiga kelas tingkat kesulitan mewarisi `Soal`. |
+| K3 | Polimorfisme | sebagian | Kelas turunan meng-override `TampilkanPenjelasan()`; perbedaan isi penjelasan tetap perlu ditinjau. |
+| K4 | Abstract class, interface, dan DI | sebagian | `Latihan` menerima `IPenyimpanan` melalui constructor injection; kedua implementasi interface tersedia. Perlu verifikasi penjelasan saat ujian lisan. |
+| K5 | Exception dan life cycle | sebagian | `JawabanTidakValidException`, `PenyimpananProgresException`, `IDisposable`, dan constructor chaining tersedia; pengujian kasus tepi tetap diperlukan. |
+| K6 | Event | sebagian | `FormUtama` berlangganan event `SoalSelesai` untuk menampilkan umpan balik. |
+| K7 | Logika murni | sebagian | File I/O dan serialisasi berada di proyek `Aplikasi`; proyek `Logika` menggunakan interface. Perlu pemeriksaan akhir. |
 
 ## Yang belum selesai
 
-- Memeriksa implementasi kode terhadap persyaratan K1-K7.
-- Memastikan aplikasi dapat dijalankan.
-- Menyelesaikan minimal 30 soal dalam tiga tingkat kesulitan beserta pembahasannya.
-- Memastikan progres tersimpan secara lokal dan tetap tersedia setelah aplikasi ditutup.
+- Menjalankan ulang build dan seluruh tes setelah integrasi K4/K5/K6.
+- Memeriksa UI awal dan ukuran layar 1366 x 768 pada Windows.
+- Memvalidasi 30 soal dan pembahasan dengan guru matematika serta mencocokkan edisi/halaman sumber.
+- Menguji progres tersimpan dengan menutup dan membuka kembali aplikasi.
 - Melakukan uji coba dengan minimal tiga pengguna sasaran dan menerapkan minimal tiga perbaikan.
 - Membuat paket rilis Windows dan mengunggahnya ke GitHub Releases.
 - Memperbarui status persyaratan setelah implementasi diverifikasi.

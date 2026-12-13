@@ -1,16 +1,32 @@
 using Aplikasi.Services;
+using Logika;
 
 namespace Aplikasi;
 
 internal static class Program
 {
     [STAThread]
-    static void Main()
+    private static void Main()
     {
         ApplicationConfiguration.Initialize();
 
-        // Masa hidup penyimpanan mengikuti masa hidup aplikasi.
-        using var penyimpanan = new PenyimpananJson();
-        Application.Run(new FormUtama(penyimpanan));
+        try
+        {
+            var bankSoal = BankSoal.Muat();
+            using var penyimpanan = new PenyimpananJson();
+            var pengelola = new PengelolaLatihan(bankSoal, penyimpanan);
+
+            Application.Run(new FormUtama(pengelola));
+        }
+        catch (Exception ex) when (
+            ex is InvalidDataException || ex is IOException ||
+            ex is UnauthorizedAccessException || ex is PenyimpananProgresException)
+        {
+            MessageBox.Show(
+                ex.Message,
+                "AljaLearn tidak dapat dimulai",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+        }
     }
 }
