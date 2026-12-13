@@ -21,6 +21,23 @@ Satu bagian per anggota. Catat setiap penggunaan AI, termasuk untuk memikirkan i
 - Tujuan: Membantu mengelompokkan hasil wawancara menjadi temuan dan kebutuhan pengguna.
 - Catatan: Data wawancara berasal dari wawancara nyata. AI tidak digunakan untuk membuat atau mengarang jawaban narasumber.
 
+## 3. Implementasi Integrasi Logika Latihan
+- AI: ChatGPT
+- Tujuan: Membantu menganalisis dan mengintegrasikan proses latihan dengan sistem penyimpanan progres belajar AljaLearn.
+- Prompt ringkas:
+  - Memeriksa struktur kelas Latihan, BankSoal, HasilBelajar, dan PenyimpananProgresRepository.
+  - Merancang penghubung antar-komponen untuk mendukung tingkat kesulitan Easy, Medium, dan Hard.
+  - Membantu menyusun unit test untuk memeriksa pemilihan tingkat kesulitan, validasi sesi, dan penyimpanan progres.
+- Bagian bantuan yang dipakai:
+  - Menganalisis struktur dan tanggung jawab masing-masing kelas.
+  - Merancang alur integrasi latihan dengan penyimpanan progres.
+  - Menyusun implementasi PengelolaLatihan.
+  - Menyusun unit test PengelolaLatihan.
+- Berkas yang ditambahkan:
+  - `src/Aplikasi/Services/PengelolaLatihan.cs`: menghubungkan BankSoal, Latihan, dan PenyimpananProgresRepository, termasuk pengelolaan tingkat kesulitan dan penyimpanan hasil latihan.
+  - `tests/Aplikasi.Tests/PengelolaLatihanTests.cs`: menguji pemilihan tingkat kesulitan, validasi sesi latihan, dan penyimpanan progres.
+- Verifikasi: Seluruh 32 unit test pada solution berhasil dijalankan menggunakan perintah `dotnet test .\ProyekAkhir.sln`, dengan 32 berhasil, 0 gagal, dan 0 dilewati. Implementasi telah di-commit dan di-merge melalui Pull Request #6.
+
 ## Anggota 2 (akun GitHub: 687fayyadh-cell)
 
 - Bagian penggunaan AI anggota ini belum diisi. Anggota yang bersangkutan perlu mencatat penggunaan AI sendiri, atau menulis "tidak memakai AI" bila memang tidak memakai.
