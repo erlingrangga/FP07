@@ -3,6 +3,15 @@
 
 > Baca `SOAL.md` dulu. Proposal dan Laporan Akhir dikumpulkan di Classroom (bukan di repo). Pastikan seluruh bagian dokumentasi yang menjadi tanggung jawab kelompok sudah diisi sebelum pengumpulan.
 
+## Teknologi dan target framework
+
+- Bahasa pemrograman: C#.
+- Framework yang digunakan: .NET 10.
+- Proyek `Logika` dan `Logika.Tests`: `net10.0`.
+- Proyek `Aplikasi` dan `Aplikasi.Tests`: `net10.0-windows` dengan Windows Forms.
+- Untuk pengembangan dan pengujian, gunakan .NET 10 SDK versi stabil. Versi SDK minimum proyek diatur melalui `global.json`.
+- Paket rilis Windows dibuat secara *self-contained* agar pengguna tidak perlu memasang .NET Runtime secara terpisah.
+
 ## Tautan
 
 - Paket rilis (GitHub Releases, zip yang dapat langsung dijalankan): Belum tersedia
@@ -86,13 +95,13 @@ classDiagram
 ## Cara menjalankan (untuk pengembang)
 
 ```bash
-dotnet run --project src/Aplikasi     # menjalankan aplikasi
+dotnet run --project src/Aplikasi/Aplikasi.csproj -f net10.0-windows     # menjalankan aplikasi
 ```
 
 ## Membuat paket rilis
 
 ```bash
-dotnet publish src/Aplikasi -c Release -r win-x64 --self-contained true -o terbit
+dotnet publish src/Aplikasi/Aplikasi.csproj -c Release -f net10.0-windows -r win-x64 --self-contained true -o terbit
 ```
 
 Kompres folder `terbit` menjadi zip, lalu unggah ke GitHub Releases di repo ini (tab Releases > Draft a new release).

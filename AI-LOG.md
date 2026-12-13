@@ -1,7 +1,6 @@
 # AI-LOG
 
-Satu bagian per anggota. Catat setiap penggunaan AI, termasuk untuk memikirkan ide: prompt (ringkas), bagian yang dipakai, dan apa yang
-diubah dari hasil AI. Tulis "tidak memakai AI" bila memang tidak. Log yang jujur tidak mengurangi nilai.
+Satu bagian per anggota. Catat setiap penggunaan AI, termasuk untuk memikirkan ide: prompt (ringkas), bagian yang dipakai, dan apa yang diubah dari hasil AI. Tulis "tidak memakai AI" bila memang tidak. Log yang jujur tidak mengurangi nilai.
 
 ## Anggota 1 (akun GitHub: erlingrangga )
 
@@ -30,13 +29,68 @@ diubah dari hasil AI. Tulis "tidak memakai AI" bila memang tidak. Log yang jujur
 
 ### 1. Penyusunan bank soal AljaLearn
 - AI: ChatGPT
-- Prompt ringkas: Memeriksa kerangka proyek terbaru berdasarkan proposal AljaLearn, lalu membantu menyusun sedikitnya 30 soal aljabar kelas VII dalam tiga tingkat kesulitan dengan pilihan jawaban, kunci, dan pembahasan langkah demi langkah.
-- Bagian yang dipakai: Draf 30 soal pada `src/Aplikasi/Content/BankSoal.json`, pembagian 10 soal per tingkat, struktur data `SoalData`, dan pembaca/validator `BankSoal`.
-- Perubahan oleh anggota: Draf dimasukkan ke format JSON aplikasi; jawaban dan pembahasan perlu diperiksa kembali; sumber buku dan halaman harus dicocokkan dengan edisi buku yang dipakai; isi wajib divalidasi oleh guru matematika sebelum dianggap final.
+- Prompt ringkas: Memeriksa kerangka proyek berdasarkan proposal AljaLearn, lalu membantu menyusun sedikitnya 30 soal aljabar kelas VII dalam tiga tingkat kesulitan dengan pilihan jawaban, kunci jawaban, dan pembahasan langkah demi langkah.
+- Bagian bantuan yang dipakai:
+  - Menyusun draf 30 soal aljabar: 10 mudah, 10 sedang, dan 10 sulit.
+  - Menyusun pilihan jawaban, kunci jawaban, serta pembahasan untuk setiap soal.
+  - Menentukan struktur data soal dan cara memuat serta memvalidasi bank soal.
+- Berkas yang ditambahkan atau diubah:
+  - `src/Aplikasi/Content/BankSoal.json`: isi 30 soal draf beserta tingkat kesulitan, topik, pertanyaan, empat pilihan, jawaban benar, pembahasan, sumber, dan status validasi.
+  - `src/Aplikasi/Services/SoalData.cs`: model data untuk membaca satu butir soal dari JSON.
+  - `src/Aplikasi/Services/BankSoal.cs`: pembaca, pemeriksa kelengkapan data, dan pembentuk objek `SoalMudah`, `SoalSedang`, atau `SoalSulit`.
+  - `src/Aplikasi/Aplikasi.csproj`: mengatur agar `BankSoal.json` disalin ke folder hasil build dan publish.
+  - `tests/Aplikasi.Tests/BankSoalTests.cs`: pengujian jumlah soal, distribusi level, dan pembentukan tipe soal.
+- Batasan/verifikasi: Draf soal belum dianggap sebagai materi final. Edisi dan halaman buku Matematika SMP/MTs Kelas VII dari Kemendikbud harus dicocokkan dengan buku yang benar-benar digunakan. Guru matematika harus memeriksa ketepatan jawaban, pembahasan, dan kesesuaian tingkat kelas sebelum rilis.
 
-### 2. Penyimpanan progres
+### 2. Model hasil belajar dan penyimpanan progres
 - AI: ChatGPT
-- Prompt ringkas: Meninjau `HasilBelajar.cs`, `IPenyimpanan.cs`, dan penyimpanan JSON agar sesuai dengan P4, K1, K4, K5, dan K7 pada requirement proyek.
-- Bagian yang dipakai: Pengembangan `HasilBelajar`, validasi `PenyimpananMemori`, exception penyimpanan, implementasi `PenyimpananJson`, repository progres, integrasi dependency injection awal, dan rancangan tes.
-- Perubahan oleh anggota: Kelas yang berhubungan dengan file ditempatkan di proyek `Aplikasi`, sedangkan proyek `Logika` hanya mengenal `IPenyimpanan`. Penyimpanan menggunakan file sementara sebelum mengganti file progres. Data progres berisi skor, daftar level selesai, dan tanggal pengerjaan.
-- Batasan/verifikasi: Tes otomatis sudah ditambahkan tetapi belum dijalankan di lingkungan ini karena .NET SDK tidak tersedia. Penyambungan hasil `Latihan` ke repository progres masih perlu dikoordinasikan dengan pengembang Logika dan UI.
+- Prompt ringkas: Meninjau rancangan `HasilBelajar`, `IPenyimpanan`, dan penyimpanan progres berdasarkan proposal, lalu memperbaiki model, penyimpanan JSON, penanganan kesalahan, dan pengujian.
+- Bagian bantuan yang dipakai:
+  - Menyusun model progres yang menyimpan skor terakhir, daftar level yang selesai, dan tanggal pengerjaan.
+  - Mempertahankan abstraksi penyimpanan agar logika tidak bergantung pada cara penyimpanan tertentu.
+  - Menyediakan penyimpanan sementara di memori dan penyimpanan permanen melalui JSON lokal.
+  - Menambahkan penghubung antara `HasilBelajar` dan `IPenyimpanan`.
+  - Menambahkan penanganan kesalahan penyimpanan dan pengelolaan umur objek penyimpanan.
+- Berkas yang ditambahkan atau diubah:
+  - `src/Logika/HasilBelajar.cs`: validasi skor, pencatatan level selesai, tanggal, dan metode pembaruan progres.
+  - `src/Logika/IPenyimpanan.cs`: kontrak `Muat` dan `Simpan`.
+  - `src/Logika/PenyimpananMemori.cs`: implementasi penyimpanan sementara.
+  - `src/Logika/PenyimpananProgresException.cs`: exception khusus untuk kesalahan penyimpanan progres.
+  - `src/Aplikasi/Services/PenyimpananJson.cs`: implementasi `IPenyimpanan` yang membaca dan menulis JSON di folder data aplikasi pengguna (`%AppData%\\AljaLearn\\progres.json`), serta menerapkan `IDisposable`.
+  - `src/Aplikasi/Services/HasilBelajarData.cs`: bentuk data untuk serialisasi JSON.
+  - `src/Aplikasi/Services/PenyimpananProgresRepository.cs`: mengubah `HasilBelajar` menjadi JSON dan memuatnya kembali melalui `IPenyimpanan`.
+  - `src/Aplikasi/Program.cs`: membuat objek penyimpanan saat aplikasi dimulai dan mengakhiri masa pakainya saat aplikasi ditutup.
+  - `src/Aplikasi/FormUtama.cs`: menerima `IPenyimpanan` melalui konstruktor.
+  - `src/Aplikasi/Services/PenyimpananBerkas.cs`: berkas kerangka penyimpanan yang sudah disediakan tetap dipertahankan; implementasi `PenyimpananJson` yang digunakan berada di `src/Aplikasi/Services/PenyimpananJson.cs`.
+- Berkas pengujian yang ditambahkan atau diubah:
+  - `tests/Logika.Tests/HasilBelajarTests.cs`.
+  - `tests/Logika.Tests/PenyimpananMemoriTests.cs`.
+  - `tests/Aplikasi.Tests/PenyimpananJsonTests.cs`.
+  - `tests/Aplikasi.Tests/PenyimpananProgresRepositoryTests.cs`.
+  - `tests/Aplikasi.Tests/Aplikasi.Tests.csproj`.
+  - `ProyekAkhir.sln`: mendaftarkan proyek pengujian aplikasi.
+- Batasan/verifikasi: Pengujian tersebut sudah ditulis, tetapi harus dijalankan pada komputer pengembangan. Alur `Latihan` ketika satu level selesai masih perlu dihubungkan dengan `PenyimpananProgresRepository` oleh anggota yang mengintegrasikan logika latihan. Keberhasilan menyimpan dan memuat progres dalam aplikasi lengkap belum boleh dinyatakan sebelum alur tersebut diuji dari antarmuka.
+
+### 3. Migrasi target framework proyek dari .NET 8 ke .NET 10
+- AI: ChatGPT
+- Tanggal: 13 Desember 2026.
+- Prompt ringkas: Memeriksa ZIP proyek terbaru, lalu mengganti seluruh target framework aktif, petunjuk pengembangan, perintah build/run/publish, dan dokumentasi proyek dari .NET 8 ke .NET 10. Semua perubahan diminta tetap menggunakan bahasa asli dokumen proyek.
+- Alasan: Kelompok memilih menggunakan .NET 10, yang masih termasuk dalam ketentuan proposal ".NET 8 atau lebih baru". Migrasi ini adalah pilihan target teknis kelompok, bukan perubahan terhadap isi proposal asli yang dikumpulkan.
+- Berkas yang diubah:
+  - `src/Logika/Logika.csproj`: target `net8.0` diganti menjadi `net10.0`.
+  - `src/Aplikasi/Aplikasi.csproj`: target `net8.0-windows` diganti menjadi `net10.0-windows`.
+  - `tests/Logika.Tests/Logika.Tests.csproj`: target `net8.0` diganti menjadi `net10.0`.
+  - `tests/Aplikasi.Tests/Aplikasi.Tests.csproj`: target `net8.0-windows` diganti menjadi `net10.0-windows`.
+  - `tests/Logika.Tests/Logika.Tests.csproj`: `Microsoft.NET.Test.Sdk` diperbarui dari `17.14.1` menjadi `18.13.0`, dan `xunit.runner.visualstudio` dari `3.1.4` menjadi `4.0.2`.
+  - `tests/Aplikasi.Tests/Aplikasi.Tests.csproj`: `Microsoft.NET.Test.Sdk` diperbarui dari `17.14.1` menjadi `18.13.0`, dan `xunit.runner.visualstudio` dari `3.1.4` menjadi `4.0.2`.
+  - `global.json` (berkas baru): memilih .NET 10 SDK stabil dengan versi dasar `10.0.100`, `rollForward` `latestFeature`, dan `allowPrerelease` `false`.
+  - `README.md`: menambahkan target framework .NET 10, kebutuhan SDK stabil .NET 10, dan memperbarui perintah menjalankan serta publish agar menyebut berkas `.csproj` dan target `net10.0-windows` secara eksplisit. Petunjuk publish tetap menggunakan `--self-contained true` untuk paket Windows.
+  - `SOAL.md`: bagian teknologi yang digunakan kelompok, ketentuan teknis, dan contoh perintah lokal/publish diperbarui untuk mencatat pilihan target kelompok .NET 10. Ketentuan proposal asli adalah .NET 8 atau lebih baru; perubahan ini mencatat pilihan implementasi kelompok dan tidak mengubah PDF proposal asli.
+- Berkas yang diperiksa: seluruh berkas proyek `.csproj`, perintah framework di `README.md` dan `SOAL.md`, serta target framework pada proyek logika, aplikasi, dan tes.
+- Pembersihan: direktori hasil build `bin/` dan `obj/` yang ada dalam arsip sumber dibersihkan agar artefak hasil kompilasi lama tidak tercampur dengan target framework baru. Riwayat Git tidak ditulis ulang; tidak dilakukan force push, rebase, atau pengubahan commit lama.
+- Verifikasi: target framework aktif dan referensi proyek diperiksa secara statis; berkas `.csproj` diperiksa sebagai XML; ZIP diperiksa integritasnya. Build dan tes menggunakan .NET 10 SDK belum dijalankan pada saat catatan ini dibuat. Anggota harus menjalankan `dotnet restore`, `dotnet build`, dan `dotnet test` di komputer pengembangan serta memperbaiki error yang muncul sebelum migrasi dianggap terverifikasi.
+
+### 4. Catatan pemahaman dan pemeriksaan anggota
+- Semua hasil bantuan AI merupakan draf perubahan yang harus dibaca, diperiksa, dan dipahami oleh anggota sebelum di-commit atau dikumpulkan.
+- AI tidak digunakan untuk membuat atau mengarang jawaban wawancara maupun persona.
+- Jangan menyatakan tes lulus sebelum perintah tes benar-benar dijalankan dan hasilnya diperiksa.
