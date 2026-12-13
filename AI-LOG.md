@@ -40,7 +40,20 @@ Satu bagian per anggota. Catat setiap penggunaan AI, termasuk untuk memikirkan i
 
 ## Anggota 2 (akun GitHub: 687fayyadh-cell)
 
-- Bagian penggunaan AI anggota ini belum diisi. Anggota yang bersangkutan perlu mencatat penggunaan AI sendiri, atau menulis "tidak memakai AI" bila memang tidak memakai.
+### 1. lebar label mengikuti lebar panel
+- Prompt ringkas: Terapkan T1 agar lebar label mengikuti panel, sisakan lebar scrollbar vertikal, dan perbarui label saat panel berubah ukuran.
+- Bantuan yang dipakai: Penghitungan lebar label, handler SizeChanged, dan daftar skenario uji manual.
+- Berkas yang diubah: src/Aplikasi/FormUtama.cs.
+- Verifikasi: Diff diperiksa. Restore/build di macOS tertahan pada tahap restore; uji manual Windows belum dilakukan.
+
+### 2. batasi ukuran awal jendela
+
+- File yang diubah: `src/Aplikasi/FormUtama.cs`.
+- Saat `Load`, ambil `WorkingArea` dari layar form. Batasi `MinimumSize` per dimensi terlebih dahulu, lalu sesuaikan `Size` dan hitung `Location` agar form berada di tengah area kerja.
+- Tambahkan fallback `Shown` sementara untuk menangani ukuran yang belum sesuai setelah form tampil.
+- Log `Debug.WriteLine` dan komentar `TODO` hanya untuk diagnosis. Hapus keduanya setelah hasil diperiksa di Windows. Jika hasil membuktikan penyesuaian saat `Load` sudah cukup, hapus juga field flag dan fallback `Shown`.
+- Uji manual Windows pada 100%, 125%, dan 150% DPI, termasuk ukuran jendela minimum, konten panjang, serta tombol dan label pada 150%: belum dilakukan.
+- `dotnet restore` dan `dotnet build` tidak dijalankan sesuai instruksi.
 
 ## Anggota 3 (akun GitHub: rafidalfatin)
 

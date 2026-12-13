@@ -12,6 +12,7 @@ public sealed class FormUtama : Form
     private readonly PengelolaLatihan _pengelola;
     private readonly FlowLayoutPanel _konten;
     private string _namaLevelAktif = string.Empty;
+    private bool _autoscalingBelumTampakSaatLoad;
 
     public FormUtama(PengelolaLatihan pengelola)
     {
@@ -22,6 +23,8 @@ public sealed class FormUtama : Form
         ClientSize = new Size(1000, 650);
         MinimumSize = new Size(850, 600);
         AutoScaleMode = AutoScaleMode.Font;
+        Load += KetikaFormDimuat;
+        Shown += KetikaFormDitampilkan;
 
         _konten = new FlowLayoutPanel
         {
@@ -69,6 +72,43 @@ public sealed class FormUtama : Form
         {
             TambahTombol("Mulai Belajar", TampilkanPilihanLevel, lebar: 420);
         }
+    }
+
+    private void KetikaFormDimuat(object? pengirim, EventArgs e)
+    {
+        _autoscalingBelumTampakSaatLoad = !AutoScaleDimensions.Equals(CurrentAutoScaleDimensions);
+        var areaKerja = Screen.FromControl(this).WorkingArea;
+
+
+        SesuaikanUkuranAwal(areaKerja);
+    }
+
+    private void KetikaFormDitampilkan(object? pengirim, EventArgs e)
+    {
+        var areaKerja = Screen.FromControl(this).WorkingArea;
+        if (!_autoscalingBelumTampakSaatLoad && areaKerja.Contains(Bounds))
+            return;
+
+
+        SesuaikanUkuranAwal(areaKerja);
+    }
+
+    private void SesuaikanUkuranAwal(Rectangle areaKerja)
+    {
+        var lebarMaksimum = Math.Max(1, areaKerja.Width);
+        var tinggiMaksimum = Math.Max(1, areaKerja.Height);
+
+        MinimumSize = new Size(
+            Math.Min(MinimumSize.Width, lebarMaksimum),
+            Math.Min(MinimumSize.Height, tinggiMaksimum));
+
+        Size = new Size(
+            Math.Clamp(Bounds.Width, MinimumSize.Width, lebarMaksimum),
+            Math.Clamp(Bounds.Height, MinimumSize.Height, tinggiMaksimum));
+
+        Location = new Point(
+            areaKerja.Left + (areaKerja.Width - Bounds.Width) / 2,
+            areaKerja.Top + (areaKerja.Height - Bounds.Height) / 2);
     }
 
     private void TampilkanPilihanLevel()
