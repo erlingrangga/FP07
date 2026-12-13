@@ -1,0 +1,482 @@
+[
+  {
+    "id": 1,
+    "tingkatKesulitan": "Mudah",
+    "topik": "Mengenal variabel dan koefisien",
+    "pertanyaan": "Pada bentuk aljabar 5x + 3, berapakah koefisien dari x?",
+    "pilihanJawaban": [
+      "3",
+      "5",
+      "x",
+      "8"
+    ],
+    "jawabanBenar": "5",
+    "pembahasan": "Koefisien adalah bilangan yang mengalikan variabel. Pada 5x, bilangan pengalinya adalah 5. Jadi koefisien x adalah 5.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 2,
+    "tingkatKesulitan": "Mudah",
+    "topik": "Mengenal suku konstanta",
+    "pertanyaan": "Manakah suku konstanta pada bentuk 7x + 4 - 2x + 6?",
+    "pilihanJawaban": [
+      "7 dan -2",
+      "4 dan 6",
+      "7x dan -2x",
+      "x dan 6"
+    ],
+    "jawabanBenar": "4 dan 6",
+    "pembahasan": "Suku konstanta adalah suku yang tidak memiliki variabel. Pada bentuk tersebut, 4 dan 6 tidak memuat x. Jadi suku konstantanya adalah 4 dan 6.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 3,
+    "tingkatKesulitan": "Mudah",
+    "topik": "Substitusi nilai variabel",
+    "pertanyaan": "Jika a = 4, berapakah nilai 3a - 2?",
+    "pilihanJawaban": [
+      "8",
+      "10",
+      "12",
+      "14"
+    ],
+    "jawabanBenar": "10",
+    "pembahasan": "Ganti a dengan 4: 3(4) - 2. Kalikan lebih dahulu, yaitu 12 - 2 = 10.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 4,
+    "tingkatKesulitan": "Mudah",
+    "topik": "Penjumlahan suku sejenis",
+    "pertanyaan": "Bentuk sederhana dari 2x + 3x adalah ...",
+    "pilihanJawaban": [
+      "5",
+      "5x",
+      "6x",
+      "x"
+    ],
+    "jawabanBenar": "5x",
+    "pembahasan": "Kedua suku sama-sama memiliki variabel x, sehingga dapat dijumlahkan. Jumlah koefisiennya 2 + 3 = 5, sedangkan x tetap. Hasilnya 5x.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 5,
+    "tingkatKesulitan": "Mudah",
+    "topik": "Persamaan satu langkah",
+    "pertanyaan": "Nilai x yang memenuhi x + 6 = 11 adalah ...",
+    "pilihanJawaban": [
+      "4",
+      "5",
+      "6",
+      "17"
+    ],
+    "jawabanBenar": "5",
+    "pembahasan": "Kurangi kedua ruas dengan 6 agar x berdiri sendiri. x = 11 - 6, sehingga x = 5.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 6,
+    "tingkatKesulitan": "Mudah",
+    "topik": "Pengurangan suku sejenis",
+    "pertanyaan": "Bentuk sederhana dari 4p - p + 2 adalah ...",
+    "pilihanJawaban": [
+      "3p + 2",
+      "5p + 2",
+      "3p - 2",
+      "4p + 1"
+    ],
+    "jawabanBenar": "3p + 2",
+    "pembahasan": "Gabungkan suku yang memiliki p: 4p - p = 3p. Angka 2 tetap karena tidak memiliki variabel. Hasilnya 3p + 2.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 7,
+    "tingkatKesulitan": "Mudah",
+    "topik": "Mengenal koefisien negatif",
+    "pertanyaan": "Koefisien dari y pada bentuk -3y + 8 adalah ...",
+    "pilihanJawaban": [
+      "8",
+      "3",
+      "-3",
+      "-8"
+    ],
+    "jawabanBenar": "-3",
+    "pembahasan": "Koefisien adalah bilangan yang berada di depan variabel. Pada -3y, bilangan tersebut adalah -3.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 8,
+    "tingkatKesulitan": "Mudah",
+    "topik": "Perkalian bentuk aljabar",
+    "pertanyaan": "Hasil dari 2(x + 4) adalah ...",
+    "pilihanJawaban": [
+      "2x + 4",
+      "2x + 8",
+      "x + 8",
+      "2x + 6"
+    ],
+    "jawabanBenar": "2x + 8",
+    "pembahasan": "Gunakan sifat distributif: kalikan 2 dengan setiap suku di dalam kurung. Hasilnya 2 × x + 2 × 4 = 2x + 8.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 9,
+    "tingkatKesulitan": "Mudah",
+    "topik": "Penyederhanaan bentuk aljabar",
+    "pertanyaan": "Bentuk sederhana dari 6m + 2 - 4m adalah ...",
+    "pilihanJawaban": [
+      "2m + 2",
+      "10m + 2",
+      "2m - 2",
+      "6m - 2"
+    ],
+    "jawabanBenar": "2m + 2",
+    "pembahasan": "Gabungkan suku sejenis yang memiliki m: 6m - 4m = 2m. Suku konstanta 2 tetap. Hasilnya 2m + 2.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 10,
+    "tingkatKesulitan": "Mudah",
+    "topik": "Substitusi dan perkalian",
+    "pertanyaan": "Jika n = 3, berapakah nilai 5n?",
+    "pilihanJawaban": [
+      "8",
+      "12",
+      "15",
+      "53"
+    ],
+    "jawabanBenar": "15",
+    "pembahasan": "Ganti n dengan 3. Maka 5n = 5 × 3 = 15.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 11,
+    "tingkatKesulitan": "Sedang",
+    "topik": "Menggabungkan suku sejenis",
+    "pertanyaan": "Bentuk sederhana dari 3x + 2 + 2x + 5 adalah ...",
+    "pilihanJawaban": [
+      "5x + 7",
+      "5x + 3",
+      "6x + 7",
+      "x + 7"
+    ],
+    "jawabanBenar": "5x + 7",
+    "pembahasan": "Kelompokkan suku sejenis: 3x + 2x = 5x dan 2 + 5 = 7. Gabungkan hasilnya menjadi 5x + 7.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 12,
+    "tingkatKesulitan": "Sedang",
+    "topik": "Sifat distributif",
+    "pertanyaan": "Hasil dari 4(2a - 1) adalah ...",
+    "pilihanJawaban": [
+      "8a - 1",
+      "8a - 4",
+      "6a - 4",
+      "8a + 4"
+    ],
+    "jawabanBenar": "8a - 4",
+    "pembahasan": "Kalikan 4 dengan setiap suku di dalam kurung: 4 × 2a = 8a dan 4 × (-1) = -4. Hasilnya 8a - 4.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 13,
+    "tingkatKesulitan": "Sedang",
+    "topik": "Persamaan dua langkah",
+    "pertanyaan": "Nilai x yang memenuhi 5x - 7 = 18 adalah ...",
+    "pilihanJawaban": [
+      "3",
+      "4",
+      "5",
+      "7"
+    ],
+    "jawabanBenar": "5",
+    "pembahasan": "Tambahkan 7 pada kedua ruas: 5x = 25. Bagi kedua ruas dengan 5, sehingga x = 5.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 14,
+    "tingkatKesulitan": "Sedang",
+    "topik": "Distributif dan suku sejenis",
+    "pertanyaan": "Bentuk sederhana dari 2(a + 3) + 3a adalah ...",
+    "pilihanJawaban": [
+      "5a + 6",
+      "5a + 3",
+      "6a + 6",
+      "2a + 9"
+    ],
+    "jawabanBenar": "5a + 6",
+    "pembahasan": "Distribusikan 2: 2(a + 3) = 2a + 6. Lalu jumlahkan 2a + 3a = 5a. Hasil akhirnya 5a + 6.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 15,
+    "tingkatKesulitan": "Sedang",
+    "topik": "Persamaan dengan variabel di kedua ruas",
+    "pertanyaan": "Nilai x yang memenuhi 2x + 5 = x + 12 adalah ...",
+    "pilihanJawaban": [
+      "5",
+      "6",
+      "7",
+      "17"
+    ],
+    "jawabanBenar": "7",
+    "pembahasan": "Kurangi kedua ruas dengan x: x + 5 = 12. Kurangi kedua ruas dengan 5: x = 7.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 16,
+    "tingkatKesulitan": "Sedang",
+    "topik": "Membentuk model aljabar",
+    "pertanyaan": "Harga satu pensil adalah p rupiah. Rani membeli 3 pensil dan sebuah penghapus seharga Rp2.000. Bentuk aljabar untuk total harga adalah ...",
+    "pilihanJawaban": [
+      "3p + 2.000",
+      "p + 6.000",
+      "3 + p + 2.000",
+      "3p - 2.000"
+    ],
+    "jawabanBenar": "3p + 2.000",
+    "pembahasan": "Harga 3 pensil adalah 3 × p = 3p. Tambahkan harga penghapus sebesar 2.000. Jadi total harga adalah 3p + 2.000 rupiah.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 17,
+    "tingkatKesulitan": "Sedang",
+    "topik": "Distributif dan penggabungan",
+    "pertanyaan": "Bentuk sederhana dari 3(2y - 1) - y adalah ...",
+    "pilihanJawaban": [
+      "5y - 3",
+      "6y - 3",
+      "5y + 3",
+      "7y - 1"
+    ],
+    "jawabanBenar": "5y - 3",
+    "pembahasan": "Kalikan 3 ke dalam kurung: 6y - 3. Kemudian kurangi y: 6y - y - 3 = 5y - 3.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 18,
+    "tingkatKesulitan": "Sedang",
+    "topik": "Pengurangan bentuk dalam kurung",
+    "pertanyaan": "Bentuk sederhana dari 4x + 2x - (x + 5) adalah ...",
+    "pilihanJawaban": [
+      "5x - 5",
+      "7x + 5",
+      "5x + 5",
+      "6x - 5"
+    ],
+    "jawabanBenar": "5x - 5",
+    "pembahasan": "Hilangkan kurung dengan mengubah tanda setiap suku di dalamnya: 4x + 2x - x - 5. Gabungkan suku x: 4x + 2x - x = 5x. Hasilnya 5x - 5.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 19,
+    "tingkatKesulitan": "Sedang",
+    "topik": "Persamaan dengan sifat distributif",
+    "pertanyaan": "Nilai x yang memenuhi 2(x + 4) = 3x - 1 adalah ...",
+    "pilihanJawaban": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "jawabanBenar": "9",
+    "pembahasan": "Distribusikan 2: 2x + 8 = 3x - 1. Kurangi kedua ruas dengan 2x: 8 = x - 1. Tambahkan 1 pada kedua ruas, sehingga x = 9.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 20,
+    "tingkatKesulitan": "Sedang",
+    "topik": "Menggunakan rumus keliling",
+    "pertanyaan": "Sebuah persegi panjang memiliki panjang 8 cm dan lebar 5 cm. Jika kelilingnya dinyatakan dengan K = 2p + 2l, berapakah kelilingnya?",
+    "pilihanJawaban": [
+      "13 cm",
+      "26 cm",
+      "40 cm",
+      "80 cm"
+    ],
+    "jawabanBenar": "26 cm",
+    "pembahasan": "Masukkan p = 8 dan l = 5 ke rumus: K = 2(8) + 2(5). Jadi K = 16 + 10 = 26 cm.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 21,
+    "tingkatKesulitan": "Sulit",
+    "topik": "Persamaan dengan distributif di kedua sisi",
+    "pertanyaan": "Nilai x yang memenuhi 3(2x - 5) + 4 = 2x + 7 adalah ...",
+    "pilihanJawaban": [
+      "3",
+      "4",
+      "4,5",
+      "5"
+    ],
+    "jawabanBenar": "4,5",
+    "pembahasan": "Distribusikan 3: 6x - 15 + 4 = 2x + 7. Sederhanakan menjadi 6x - 11 = 2x + 7. Kurangi 2x: 4x - 11 = 7. Tambahkan 11: 4x = 18. Bagi 4: x = 4,5.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 22,
+    "tingkatKesulitan": "Sulit",
+    "topik": "Persamaan bertahap",
+    "pertanyaan": "Nilai x yang memenuhi 2(3x + 4) - 5 = 4x + 13 adalah ...",
+    "pilihanJawaban": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "jawabanBenar": "5",
+    "pembahasan": "Distribusikan 2: 6x + 8 - 5 = 4x + 13, sehingga 6x + 3 = 4x + 13. Kurangi 4x: 2x + 3 = 13. Kurangi 3: 2x = 10. Jadi x = 5.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 23,
+    "tingkatKesulitan": "Sulit",
+    "topik": "Persamaan dengan hasil pecahan",
+    "pertanyaan": "Nilai x yang memenuhi 5x - 2(x - 3) = 17 adalah ...",
+    "pilihanJawaban": [
+      "3",
+      "11/3",
+      "4",
+      "5"
+    ],
+    "jawabanBenar": "11/3",
+    "pembahasan": "Distribusikan -2: 5x - 2x + 6 = 17. Gabungkan 5x - 2x menjadi 3x: 3x + 6 = 17. Kurangi 6: 3x = 11. Bagi 3: x = 11/3.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 24,
+    "tingkatKesulitan": "Sulit",
+    "topik": "Membuat persamaan dari soal cerita",
+    "pertanyaan": "Dua kali suatu bilangan ditambah 7 menghasilkan 25. Berapakah bilangan tersebut?",
+    "pilihanJawaban": [
+      "7",
+      "8",
+      "9",
+      "11"
+    ],
+    "jawabanBenar": "9",
+    "pembahasan": "Misalkan bilangan itu x. Kalimat soal menjadi 2x + 7 = 25. Kurangi 7: 2x = 18. Bagi 2: x = 9.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 25,
+    "tingkatKesulitan": "Sulit",
+    "topik": "Distributif dengan pengurangan",
+    "pertanyaan": "Bentuk sederhana dari 4(2a - 3) - 3(a + 2) adalah ...",
+    "pilihanJawaban": [
+      "5a - 18",
+      "5a - 6",
+      "11a - 18",
+      "8a - 6"
+    ],
+    "jawabanBenar": "5a - 18",
+    "pembahasan": "Distribusikan kedua bilangan: 4(2a - 3) = 8a - 12 dan -3(a + 2) = -3a - 6. Gabungkan: 8a - 3a - 12 - 6 = 5a - 18.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 26,
+    "tingkatKesulitan": "Sulit",
+    "topik": "Persamaan dengan dua bentuk distributif",
+    "pertanyaan": "Nilai x yang memenuhi 2(x - 4) + 3(x + 1) = 4x + 7 adalah ...",
+    "pilihanJawaban": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "jawabanBenar": "12",
+    "pembahasan": "Distribusikan: 2x - 8 + 3x + 3 = 4x + 7. Gabungkan ruas kiri menjadi 5x - 5 = 4x + 7. Kurangi 4x: x - 5 = 7. Tambahkan 5: x = 12.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 27,
+    "tingkatKesulitan": "Sulit",
+    "topik": "Persamaan dengan pecahan sederhana",
+    "pertanyaan": "Nilai x yang memenuhi (3x + 2) / 2 = 7 adalah ...",
+    "pilihanJawaban": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "jawabanBenar": "4",
+    "pembahasan": "Kalikan kedua ruas dengan 2: 3x + 2 = 14. Kurangi 2: 3x = 12. Bagi 3: x = 4.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 28,
+    "tingkatKesulitan": "Sulit",
+    "topik": "Persamaan dan sifat distributif",
+    "pertanyaan": "Nilai x yang memenuhi 4x + 3 = 2(x + 6) + 1 adalah ...",
+    "pilihanJawaban": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "jawabanBenar": "5",
+    "pembahasan": "Distribusikan 2: 4x + 3 = 2x + 12 + 1, sehingga 4x + 3 = 2x + 13. Kurangi 2x: 2x + 3 = 13. Kurangi 3: 2x = 10. Jadi x = 5.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 29,
+    "tingkatKesulitan": "Sulit",
+    "topik": "Soal cerita keliling persegi panjang",
+    "pertanyaan": "Keliling sebuah persegi panjang adalah 34 cm. Panjangnya 3 cm lebih besar daripada lebarnya. Berapa lebar persegi panjang tersebut?",
+    "pilihanJawaban": [
+      "6 cm",
+      "7 cm",
+      "8 cm",
+      "10 cm"
+    ],
+    "jawabanBenar": "7 cm",
+    "pembahasan": "Misalkan lebar = w, maka panjang = w + 3. Keliling 2(panjang + lebar) = 34, jadi 2((w + 3) + w) = 34. Sederhanakan: 4w + 6 = 34. Kurangi 6: 4w = 28. Bagi 4: w = 7 cm.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  },
+  {
+    "id": 30,
+    "tingkatKesulitan": "Sulit",
+    "topik": "Model soal cerita menjadi persamaan",
+    "pertanyaan": "Tiga kali suatu bilangan ditambah 5 sama dengan dua kali bilangan itu ditambah 17. Berapakah bilangannya?",
+    "pilihanJawaban": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "jawabanBenar": "12",
+    "pembahasan": "Misalkan bilangan itu x. Bentuk persamaannya 3x + 5 = 2x + 17. Kurangi 2x dari kedua ruas: x + 5 = 17. Kurangi 5: x = 12.",
+    "sumber": "Buku Matematika SMP/MTs Kelas VII dari Kemendikbud, materi bentuk aljabar kelas VII (sesuai proposal kelompok). Edisi dan halaman perlu dicocokkan dengan buku yang digunakan; isi perlu divalidasi guru.",
+    "statusValidasi": "Perlu divalidasi oleh guru matematika sebelum rilis akhir."
+  }
+]

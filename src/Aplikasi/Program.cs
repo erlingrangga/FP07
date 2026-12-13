@@ -1,3 +1,5 @@
+using Aplikasi.Services;
+
 namespace Aplikasi;
 
 internal static class Program
@@ -6,6 +8,9 @@ internal static class Program
     static void Main()
     {
         ApplicationConfiguration.Initialize();
-        Application.Run(new FormUtama());
+
+        // Masa hidup penyimpanan mengikuti masa hidup aplikasi.
+        using var penyimpanan = new PenyimpananJson();
+        Application.Run(new FormUtama(penyimpanan));
     }
 }

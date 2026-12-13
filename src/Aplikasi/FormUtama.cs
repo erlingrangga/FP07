@@ -1,4 +1,4 @@
-using Aplikasi.Services;
+using Logika;
 using Logika.Contoh;
 
 namespace Aplikasi;
@@ -13,9 +13,9 @@ public class FormUtama : Form
     private readonly Penghitung _penghitung;
     private readonly Label _label;
 
-    public FormUtama()
+    public FormUtama(IPenyimpanan penyimpanan)
     {
-        _penghitung = new Penghitung(new PenyimpananBerkas("ProyekAkhirContoh"));
+        _penghitung = new Penghitung(penyimpanan ?? throw new ArgumentNullException(nameof(penyimpanan)));
 
         Text = "Kerangka Proyek Akhir (contoh)";
         ClientSize = new Size(480, 240);

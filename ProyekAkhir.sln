@@ -1,4 +1,4 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
@@ -12,6 +12,8 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Logika.Tests", "tests\Logika.Tests\Logika.Tests.csproj", "{4257AD7D-454F-4DCA-9456-B18117F68996}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Aplikasi.Tests", "tests\Aplikasi.Tests\Aplikasi.Tests.csproj", "{F1C7A6D2-3B9D-4A11-9A55-1D6F7C8B9012}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -59,6 +61,18 @@ Global
 		{4257AD7D-454F-4DCA-9456-B18117F68996}.Release|x64.Build.0 = Release|Any CPU
 		{4257AD7D-454F-4DCA-9456-B18117F68996}.Release|x86.ActiveCfg = Release|Any CPU
 		{4257AD7D-454F-4DCA-9456-B18117F68996}.Release|x86.Build.0 = Release|Any CPU
+		{F1C7A6D2-3B9D-4A11-9A55-1D6F7C8B9012}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F1C7A6D2-3B9D-4A11-9A55-1D6F7C8B9012}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F1C7A6D2-3B9D-4A11-9A55-1D6F7C8B9012}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{F1C7A6D2-3B9D-4A11-9A55-1D6F7C8B9012}.Debug|x64.Build.0 = Debug|Any CPU
+		{F1C7A6D2-3B9D-4A11-9A55-1D6F7C8B9012}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{F1C7A6D2-3B9D-4A11-9A55-1D6F7C8B9012}.Debug|x86.Build.0 = Debug|Any CPU
+		{F1C7A6D2-3B9D-4A11-9A55-1D6F7C8B9012}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F1C7A6D2-3B9D-4A11-9A55-1D6F7C8B9012}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F1C7A6D2-3B9D-4A11-9A55-1D6F7C8B9012}.Release|x64.ActiveCfg = Release|Any CPU
+		{F1C7A6D2-3B9D-4A11-9A55-1D6F7C8B9012}.Release|x64.Build.0 = Release|Any CPU
+		{F1C7A6D2-3B9D-4A11-9A55-1D6F7C8B9012}.Release|x86.ActiveCfg = Release|Any CPU
+		{F1C7A6D2-3B9D-4A11-9A55-1D6F7C8B9012}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -67,5 +81,6 @@ Global
 		{32EE40EF-DC20-4DC9-B690-6946100166C6} = {8A6CF5BE-7071-480A-A2DC-6CC39DACC455}
 		{133C3C44-FDDD-4916-BC97-11393EB842DB} = {8A6CF5BE-7071-480A-A2DC-6CC39DACC455}
 		{4257AD7D-454F-4DCA-9456-B18117F68996} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{F1C7A6D2-3B9D-4A11-9A55-1D6F7C8B9012} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

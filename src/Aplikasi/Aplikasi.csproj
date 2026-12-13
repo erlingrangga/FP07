@@ -12,4 +12,11 @@
     <ProjectReference Include="..\Logika\Logika.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Content\BankSoal.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

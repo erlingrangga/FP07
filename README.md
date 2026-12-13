@@ -1,8 +1,7 @@
 
 # AljaLearn
 
-> Baca `SOAL.md` dulu. Proposal dan Laporan Akhir dikumpulkan di Classroom (bukan di repo). Ganti semua `TULIS_DI_SINI` di berkas ini dan berkas catatan lain. Berkas yang masih memuat
-> `TULIS_DI_SINI` dianggap belum diisi.
+> Baca `SOAL.md` dulu. Proposal dan Laporan Akhir dikumpulkan di Classroom (bukan di repo). Pastikan seluruh bagian dokumentasi yang menjadi tanggung jawab kelompok sudah diisi sebelum pengumpulan.
 
 ## Tautan
 
@@ -26,7 +25,19 @@
 - Mata pelajaran dan jenjang: Matematika, SMP kelas 7 — materi aljabar dasar.
 - Tujuan belajar: Siswa dapat mengenali variabel dan menyelesaikan operasi dasar aljabar; mengerjakan soal dengan tingkat kesulitan bertahap; serta memahami kesalahan dan proses penyelesaian melalui pembahasan.
 - Cakupan materi (dan sumber rujukannya): Konsep dasar aljabar, variabel, operasi bentuk aljabar, penyederhanaan, dan soal cerita. Sumber rujukan: Buku Matematika SMP/MTs Kelas VII dari Kemendikbud dan materi bentuk aljabar kelas VII.
-- Cara menjalankan dan memakai: Jalankan aplikasi pada komputer Windows. Pilih mulai belajar, tentukan tingkat kesulitan, baca soal, lalu pilih jawaban. Pelajari umpan balik dan pembahasan langkah demi langkah. Setelah latihan selesai, lihat skor dan perkembangan belajar.
+- Cara menjalankan dan memakai: Jalankan aplikasi pada komputer Windows. Alur penggunaan yang dituju adalah memilih mulai belajar, menentukan tingkat kesulitan, membaca soal, memilih jawaban, mempelajari pembahasan, lalu melihat skor dan perkembangan belajar. **Catatan:** pada snapshot kode saat ini, layar aplikasi masih berupa form contoh dengan tombol “Tambah”; alur belajar tersebut belum tersambung ke antarmuka akhir.
+
+## Materi soal dan sumber
+
+Bank soal berada di `src/Aplikasi/Content/BankSoal.json` dan berisi 30 soal draf: 10 mudah, 10 sedang, dan 10 sulit. Setiap soal memiliki empat pilihan jawaban, kunci jawaban, serta pembahasan langkah demi langkah. Topik mencakup variabel, koefisien, suku sejenis, substitusi, operasi bentuk aljabar, persamaan sederhana, dan soal cerita.
+
+Sumber rujukan yang direncanakan sesuai proposal adalah **Buku Matematika SMP/MTs Kelas VII dari Kemendikbud**, khususnya materi bentuk aljabar kelas VII. Edisi dan nomor halaman belum dicantumkan karena harus dicocokkan dengan buku yang benar-benar digunakan kelompok. Seluruh butir pada bank soal masih perlu divalidasi oleh guru matematika sebelum rilis akhir.
+
+## Penyimpanan progres
+
+Progres disimpan secara lokal melalui `IPenyimpanan`. Implementasi JSON berada di proyek `Aplikasi` agar proyek `Logika` tidak bergantung pada sistem berkas (K7). Lokasi default berkas adalah `%AppData%\AljaLearn\progres.json`. Data yang disimpan adalah skor terakhir, daftar level yang telah diselesaikan, dan tanggal pengerjaan. Tidak ada nama, akun, atau data pribadi yang disimpan.
+
+`PenyimpananProgresRepository` menjadi penghubung antara objek `HasilBelajar` dan `IPenyimpanan`. Pengembang UI/Logika perlu memanggil repository ini ketika satu level selesai agar progres latihan sesungguhnya tercatat.
 
 ## Rancangan
 
@@ -93,10 +104,16 @@ Isi dengan `selesai`, `sebagian`, atau `belum`.
 
 | ID | Persyaratan | Status | Catatan |
 |---|---|---|---|
-| P1-P7 | Produk (ide, pedagogi, dapat dijalankan, progres, etika, uji coba, panduan) | belum | Implementasi dan pengujian belum diverifikasi. |
-| K1-K5 | Enkapsulasi, komposisi/pewarisan, polimorfisme, abstract/interface/DI, exception/life cycle | belum | Rancangan OOP sudah ditentukan dalam proposal; implementasi belum diverifikasi. |
-| K6 | Event | belum | Event `SoalSelesai` direncanakan; implementasi belum diverifikasi. |
-| K7 | Logika murni | belum | Logika direncanakan terpisah dari Windows Forms; implementasi belum diverifikasi. |
+| P1 | Isi pembelajaran | sebagian | Sudah ada 30 soal draf dalam tiga level; validasi guru dan pencocokan edisi/halaman sumber masih diperlukan. |
+| P2 | Umpan balik dan progres terlihat | sebagian | Pembahasan tersedia di bank soal; tampilan umpan balik masih perlu dihubungkan oleh pengembang UI. |
+| P3 | Dapat dijalankan dan mudah dipakai | belum | Formulir saat ini masih berupa kerangka contoh; tampilan akhir dan paket rilis belum diverifikasi. |
+| P4 | Progres tersimpan | sebagian | Penyimpanan JSON dan repository tersedia; alur `Latihan` ke repository belum dihubungkan. |
+| P5 | Privasi dan etika | sebagian | Penyimpanan lokal tidak meminta identitas; pemeriksaan akhir seluruh produk belum dilakukan. |
+| P6 | Uji coba pengguna nyata | belum | Bukti uji coba tiga pengguna dan minimal tiga perbaikan belum tersedia di repo. |
+| P7 | Panduan singkat | sebagian | README memuat cakupan materi dan cara memakai secara ringkas; perlu diperbarui setelah UI/rilis final. |
+| K1-K5 | Enkapsulasi, komposisi/pewarisan, polimorfisme, abstract/interface/DI, exception/life cycle | sebagian | Model progres, dua implementasi `IPenyimpanan`, exception penyimpanan, dan `IDisposable` ditambahkan; integrasi K4/K5 dengan `Latihan` dan exception jawaban masih perlu diselesaikan tim. |
+| K6 | Event | sebagian | Event `SoalSelesai` sudah ada di `Latihan`; langganan dari UI masih perlu dipastikan. |
+| K7 | Logika murni | sebagian | Akses file JSON dipindahkan ke proyek `Aplikasi`; pemeriksaan akhir seluruh proyek masih diperlukan. |
 
 ## Yang belum selesai
 

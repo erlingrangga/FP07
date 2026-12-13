@@ -1,15 +1,14 @@
 namespace Logika;
 
 /// <summary>
-/// KERANGKA (sudah disediakan): pintu untuk menyimpan dan memuat data kecil, mis. skor dan progres.
-/// Di aplikasi, implementasinya memakai berkas JSON (lihat src/Aplikasi/Services). Untuk percobaan tanpa
-/// berkas, ada <see cref="PenyimpananMemori"/>. Karena kelas Anda hanya mengenal interface ini, logika aplikasi
-/// tidak terikat pada cara data disimpan. Ini contoh dependency injection (pertemuan 7).
+/// Abstraksi untuk menyimpan dan memuat nilai progres.
+/// Logika hanya mengenal interface ini sehingga tidak bergantung pada berkas atau antarmuka aplikasi.
 /// </summary>
 public interface IPenyimpanan
 {
-    /// <summary>Mengembalikan nilai yang tersimpan untuk kunci itu, atau null bila belum ada.</summary>
+    /// <summary>Mengambil nilai berdasarkan kunci. Mengembalikan null bila kunci belum tersimpan.</summary>
     string? Muat(string kunci);
 
+    /// <summary>Menyimpan nilai berdasarkan kunci.</summary>
     void Simpan(string kunci, string nilai);
 }
