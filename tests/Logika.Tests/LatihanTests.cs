@@ -1,9 +1,13 @@
+
 using Logika;
 
 namespace Logika.Tests;
 
 public class LatihanTests
 {
+    private static readonly IWaktu WaktuUji = new WaktuTetap(
+        new DateTime(2026, 12, 14, 10, 0, 0));
+
     private static SoalMudah BuatSoal(int id, string jawaban = "4") => new(
         id,
         "Berapa hasil 2 + 2?",
@@ -11,10 +15,22 @@ public class LatihanTests
         jawaban,
         "Hasil dari 2 + 2 adalah 4.");
 
+    private static Latihan BuatLatihan(
+        IEnumerable<Soal> soal,
+        IPenyimpanan? penyimpanan = null,
+        int level = 1)
+    {
+        return new Latihan(
+            soal,
+            penyimpanan ?? new PenyimpananMemori(),
+            level,
+            WaktuUji);
+    }
+
     [Fact]
     public void Jawab_DenganJawabanBenar_MenambahJumlahBenar()
     {
-        var latihan = new Latihan(new[] { BuatSoal(1) }, new PenyimpananMemori(), 1);
+        var latihan = BuatLatihan(new[] { BuatSoal(1) });
 
         var hasil = latihan.Jawab("4");
 
@@ -25,7 +41,7 @@ public class LatihanTests
     [Fact]
     public void Jawab_DenganJawabanSalah_TidakMenambahJumlahBenar()
     {
-        var latihan = new Latihan(new[] { BuatSoal(1) }, new PenyimpananMemori(), 1);
+        var latihan = BuatLatihan(new[] { BuatSoal(1) });
 
         var hasil = latihan.Jawab("3");
 
@@ -36,33 +52,37 @@ public class LatihanTests
     [Fact]
     public void Jawab_DenganJawabanDiLuarPilihan_MelemparJawabanTidakValidException()
     {
-        var latihan = new Latihan(new[] { BuatSoal(1) }, new PenyimpananMemori(), 1);
+        var latihan = BuatLatihan(new[] { BuatSoal(1) });
 
-        Assert.Throws<JawabanTidakValidException>(() => { _ = latihan.Jawab("jawaban lain"); });
+        Assert.Throws<JawabanTidakValidException>(
+            () => latihan.Jawab("jawaban lain"));
     }
 
     [Fact]
     public void Jawab_SoalYangSudahDijawab_MelemparException()
     {
-        var latihan = new Latihan(new[] { BuatSoal(1) }, new PenyimpananMemori(), 1);
+        var latihan = BuatLatihan(new[] { BuatSoal(1) });
         latihan.Jawab("4");
 
-        Assert.Throws<InvalidOperationException>(() => { _ = latihan.Jawab("3"); });
+        Assert.Throws<InvalidOperationException>(
+            () => latihan.Jawab("3"));
     }
 
     [Fact]
     public void Lanjutkan_SebelumMenjawabSoal_MelemparException()
     {
-        var latihan = new Latihan(new[] { BuatSoal(1) }, new PenyimpananMemori(), 1);
+        var latihan = BuatLatihan(new[] { BuatSoal(1) });
 
-        Assert.Throws<InvalidOperationException>(() => latihan.Lanjutkan());
+        Assert.Throws<InvalidOperationException>(
+            () => latihan.Lanjutkan());
     }
 
     [Fact]
     public void SoalSelesai_DibangkitkanSetelahJawabanDiperiksa()
     {
-        var latihan = new Latihan(new[] { BuatSoal(1) }, new PenyimpananMemori(), 1);
+        var latihan = BuatLatihan(new[] { BuatSoal(1) });
         SoalSelesaiEventArgs? diterima = null;
+
         latihan.SoalSelesai += (_, args) => diterima = args;
 
         latihan.Jawab("4");
@@ -77,7 +97,7 @@ public class LatihanTests
     {
         var penyimpanan = new PenyimpananMemori();
         var soal = new[] { BuatSoal(1), BuatSoal(2) };
-        var latihan = new Latihan(soal, penyimpanan, 2);
+        var latihan = BuatLatihan(soal, penyimpanan, 2);
 
         latihan.Jawab("4");
         latihan.Lanjutkan();
@@ -85,24 +105,33 @@ public class LatihanTests
         latihan.Lanjutkan();
 
         var progres = penyimpanan.Muat();
+
         Assert.True(latihan.Selesai);
         Assert.True(latihan.ProgresSudahDisimpan);
         Assert.NotNull(progres);
         Assert.Equal(50, progres.Skor);
         Assert.Equal(new[] { 2 }, progres.LevelSelesai);
+        Assert.Equal(WaktuUji.Sekarang, progres.Tanggal);
     }
 
     [Fact]
     public void PerbaruiProgres_MempertahankanLevelYangSebelumnyaSelesai()
     {
         var penyimpanan = new PenyimpananMemori();
-        penyimpanan.Simpan(new HasilBelajar(80, 1, DateTime.Now));
-        var latihan = new Latihan(new[] { BuatSoal(1) }, penyimpanan, 2);
+        penyimpanan.Simpan(
+            new HasilBelajar(80, 1, WaktuUji.Sekarang));
+
+        var latihan = BuatLatihan(
+            new[] { BuatSoal(1) },
+            penyimpanan,
+            2);
 
         latihan.Jawab("4");
         latihan.Lanjutkan();
 
-        Assert.Equal(new[] { 1, 2 }, penyimpanan.Muat()!.LevelSelesai);
+        Assert.Equal(
+            new[] { 1, 2 },
+            penyimpanan.Muat()!.LevelSelesai);
     }
 }
 
@@ -111,8 +140,21 @@ public class JawabanTidakValidExceptionTests
     [Fact]
     public void JawabanTidakValidException_MenyimpanPesanKesalahan()
     {
-        var exception = new JawabanTidakValidException("Pilihan tidak tersedia.");
+        var exception = new JawabanTidakValidException(
+            "Pilihan tidak tersedia.");
 
-        Assert.Equal("Pilihan tidak tersedia.", exception.Message);
+        Assert.Equal(
+            "Pilihan tidak tersedia.",
+            exception.Message);
+    }
+}
+
+internal sealed class WaktuTetap : IWaktu
+{
+    public DateTime Sekarang { get; }
+
+    public WaktuTetap(DateTime sekarang)
+    {
+        Sekarang = sekarang;
     }
 }
