@@ -38,6 +38,49 @@ Satu bagian per anggota. Catat setiap penggunaan AI, termasuk untuk memikirkan i
   - `tests/Aplikasi.Tests/PengelolaLatihanTests.cs`: menguji pemilihan tingkat kesulitan, validasi sesi latihan, dan penyimpanan progres.
 - Verifikasi: Seluruh 32 unit test pada solution berhasil dijalankan menggunakan perintah `dotnet test .\ProyekAkhir.sln`, dengan 32 berhasil, 0 gagal, dan 0 dilewati. Implementasi telah di-commit dan di-merge melalui Pull Request #6.
 
+## 4. Pengujian dan Persiapan Rilis Aplikasi
+
+- AI: ChatGPT.
+- Tanggal: 14 Desember 2026.
+- Tujuan: Membantu memeriksa kesiapan aplikasi sebelum didistribusikan.
+- Prompt ringkas: Membantu menjalankan dan memahami hasil unit test, build Release, pengujian penyimpanan progres, serta menyiapkan paket aplikasi Windows.
+- Bantuan yang digunakan:
+  - Memberikan perintah untuk menjalankan unit test dan build Release.
+  - Membantu menyusun perintah publish dengan konfigurasi self-contained dan single-file.
+  - Membantu menentukan langkah pengujian penyimpanan progres dan menjalankan aplikasi hasil publish.
+- Hasil dan verifikasi:
+  - Seluruh 50 unit test berhasil dijalankan.
+  - Build Release berhasil.
+  - Penyimpanan progres berhasil diuji setelah satu level diselesaikan, aplikasi ditutup, lalu dibuka kembali.
+  - Paket Windows berhasil dibuat dan aplikasi dapat dijalankan dari hasil publish.
+- Perubahan dari bantuan AI: Seluruh perintah dijalankan dan hasilnya diperiksa langsung oleh anggota melalui PowerShell.
+
+## 5. Publikasi Aplikasi dan Pembaruan Dokumentasi
+
+- AI: ChatGPT.
+- Tanggal: 14 Desember 2026.
+- Tujuan: Membantu memublikasikan aplikasi dan memperbarui dokumentasi berdasarkan perkembangan proyek.
+- Prompt ringkas: Membantu menyiapkan GitHub Release, menyusun deskripsi rilis, memperbarui README, serta memberikan panduan commit dan push.
+- Bantuan yang digunakan:
+  - Menyusun deskripsi GitHub Release dan petunjuk penggunaan aplikasi.
+  - Membantu memperbarui README, termasuk tautan rilis, hasil pengujian, dan status persyaratan.
+  - Memberikan panduan Git agar paket hasil publish tidak ikut masuk ke branch utama.
+- Hasil dan verifikasi:
+  - GitHub Release `v1.0.0` berhasil diterbitkan dengan paket `AljaLearn-Windows-x64.zip`.
+  - Paket berhasil diunduh, diekstrak, dan dijalankan kembali.
+  - README berhasil diperbarui dan di-push ke branch `main`.
+  - Commit dokumentasi: `67e2ce5`.
+- Tautan: https://github.com/erlingrangga/FP07/releases/tag/v1.0.0
+- Perubahan dari bantuan AI: Draf deskripsi rilis dan README disesuaikan dengan kondisi proyek serta hasil pekerjaan yang benar-benar dilakukan anggota.
+
+## 6. Batas Penggunaan AI
+
+- AI digunakan untuk membantu analisis, penyusunan dokumentasi, pemberian perintah terminal, dan penjelasan hasil pengujian.
+- Pengujian, build, publish, pembuatan paket, publikasi release, pengujian hasil unduhan, serta commit dan push dilakukan langsung oleh anggota.
+- AI tidak melakukan validasi soal dengan guru atau uji coba pengguna nyata.
+- Validasi 30 soal, uji coba minimal tiga pengguna, dan minimal tiga perbaikan berdasarkan hasil uji coba masih perlu dilakukan.
+- Pengujian pada resolusi 1366 x 768 dan komputer Windows lain belum dikonfirmasi.
+
 ## Anggota 2 (akun GitHub: 687fayyadh-cell)
 
 ### Pembaruan antarmuka AljaLearn dengan bantuan Claude
