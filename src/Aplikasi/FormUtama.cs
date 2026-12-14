@@ -109,6 +109,7 @@ public sealed class FormUtama : Form
         SiapkanHalaman();
         TambahLabel($"Level {_namaLevelAktif}  |  Soal {latihan.NomorSoal} dari {latihan.TotalSoal}", 16, FontStyle.Bold);
         TambahLabel(soal.Pertanyaan, 22, FontStyle.Bold);
+        TambahLabel($"Tingkat kesulitan: {soal.TampilkanTingkatKesulitan()}", 14, FontStyle.Bold);
         TambahLabel("Pilih satu jawaban:", 16);
 
         foreach (var pilihan in soal.Pilihan)
