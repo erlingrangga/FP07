@@ -1,3 +1,4 @@
+
 using Aplikasi.Services;
 using Logika;
 
@@ -5,17 +6,24 @@ namespace Aplikasi.Tests;
 
 public class PengelolaLatihanTests
 {
-    private static PengelolaLatihan BuatPengelola(out IPenyimpanan penyimpanan)
+    private static PengelolaLatihan BuatPengelola(
+        out IPenyimpanan penyimpanan)
     {
         penyimpanan = new PenyimpananMemori();
-        return new PengelolaLatihan(BankSoal.Muat(), penyimpanan);
+
+        return new PengelolaLatihan(
+            BankSoal.Muat(),
+            penyimpanan,
+            new WaktuSistem());
     }
 
     [Theory]
     [InlineData("easy", typeof(SoalMudah))]
     [InlineData("medium", typeof(SoalSedang))]
     [InlineData("hard", typeof(SoalSulit))]
-    public void Mulai_MenghasilkanSoalSesuaiTingkatKesulitan(string tingkatKesulitan, Type tipeSoal)
+    public void Mulai_MenghasilkanSoalSesuaiTingkatKesulitan(
+        string tingkatKesulitan,
+        Type tipeSoal)
     {
         var pengelola = BuatPengelola(out _);
 
@@ -28,11 +36,13 @@ public class PengelolaLatihanTests
     [Theory]
     [InlineData("")]
     [InlineData("expert")]
-    public void Mulai_DenganTingkatKesulitanTidakValid_MelemparException(string tingkatKesulitan)
+    public void Mulai_DenganTingkatKesulitanTidakValid_MelemparException(
+        string tingkatKesulitan)
     {
         var pengelola = BuatPengelola(out _);
 
-        Assert.Throws<ArgumentException>(() => { _ = pengelola.Mulai(tingkatKesulitan); });
+        Assert.Throws<ArgumentException>(
+            () => pengelola.Mulai(tingkatKesulitan));
     }
 
     [Fact]
@@ -41,7 +51,8 @@ public class PengelolaLatihanTests
         var pengelola = BuatPengelola(out _);
         pengelola.Mulai("easy");
 
-        Assert.Throws<InvalidOperationException>(() => { _ = pengelola.Mulai("medium"); });
+        Assert.Throws<InvalidOperationException>(
+            () => pengelola.Mulai("medium"));
     }
 
     [Fact]
@@ -53,6 +64,7 @@ public class PengelolaLatihanTests
         SelesaikanLatihan(pengelola, latihan);
 
         var progres = penyimpanan.Muat();
+
         Assert.NotNull(progres);
         Assert.Equal(100, progres.Skor);
         Assert.Equal(new[] { 1 }, progres.LevelSelesai);
@@ -63,17 +75,27 @@ public class PengelolaLatihanTests
     {
         var pengelola = BuatPengelola(out var penyimpanan);
 
-        SelesaikanLatihan(pengelola, pengelola.Mulai("easy"));
-        SelesaikanLatihan(pengelola, pengelola.Mulai("medium"));
+        SelesaikanLatihan(
+            pengelola,
+            pengelola.Mulai("easy"));
 
-        Assert.Equal(new[] { 1, 2 }, penyimpanan.Muat()!.LevelSelesai);
+        SelesaikanLatihan(
+            pengelola,
+            pengelola.Mulai("medium"));
+
+        Assert.Equal(
+            new[] { 1, 2 },
+            penyimpanan.Muat()!.LevelSelesai);
     }
-
 
     [Fact]
     public void MenyelesaikanLevelDenganPenyimpananJson_ProgresTetapAdaSetelahPenyimpananDibukaUlang()
     {
-        var folder = Path.Combine(Path.GetTempPath(), "AljaLearn.Tests", Guid.NewGuid().ToString("N"));
+        var folder = Path.Combine(
+            Path.GetTempPath(),
+            "AljaLearn.Tests",
+            Guid.NewGuid().ToString("N"));
+
         Directory.CreateDirectory(folder);
         var tanggalSebelumUji = DateTime.Now;
 
@@ -81,8 +103,14 @@ public class PengelolaLatihanTests
         {
             using (var penyimpanan = new PenyimpananJson(folder))
             {
-                var pengelola = new PengelolaLatihan(BankSoal.Muat(), penyimpanan);
-                SelesaikanLatihan(pengelola, pengelola.Mulai("mudah"));
+                var pengelola = new PengelolaLatihan(
+                    BankSoal.Muat(),
+                    penyimpanan,
+                    new WaktuSistem());
+
+                SelesaikanLatihan(
+                    pengelola,
+                    pengelola.Mulai("mudah"));
             }
 
             using var penyimpananBaru = new PenyimpananJson(folder);
@@ -100,23 +128,34 @@ public class PengelolaLatihanTests
         }
     }
 
-
     [Fact]
     public void Mulai_LatihanSebelumnyaSelesaiTetapiGagalDisimpan_MenolakLatihanBaru()
     {
         var penyimpanan = new PenyimpananGagalSaatMenyimpan();
-        var pengelola = new PengelolaLatihan(BankSoal.Muat(), penyimpanan);
+
+        var pengelola = new PengelolaLatihan(
+            BankSoal.Muat(),
+            penyimpanan,
+            new WaktuSistem());
+
         var latihan = pengelola.Mulai("mudah");
 
-        Assert.Throws<PenyimpananProgresException>(() => SelesaikanLatihan(pengelola, latihan));
-        Assert.Throws<InvalidOperationException>(() => { _ = pengelola.Mulai("sedang"); });
+        Assert.Throws<PenyimpananProgresException>(
+            () => SelesaikanLatihan(pengelola, latihan));
+
+        Assert.Throws<InvalidOperationException>(
+            () => pengelola.Mulai("sedang"));
     }
 
     [Fact]
     public void Pengelola_MenerimaIPenyimpananSecaraLangsungUntukDiinjeksikanKeLatihan()
     {
         var penyimpanan = new PenyimpananMemori();
-        var pengelola = new PengelolaLatihan(BankSoal.Muat(), penyimpanan);
+
+        var pengelola = new PengelolaLatihan(
+            BankSoal.Muat(),
+            penyimpanan,
+            new WaktuSistem());
 
         var latihan = pengelola.Mulai("mudah");
 
@@ -124,11 +163,15 @@ public class PengelolaLatihanTests
         Assert.Null(penyimpanan.Muat());
     }
 
-    private static void SelesaikanLatihan(PengelolaLatihan pengelola, Latihan latihan)
+    private static void SelesaikanLatihan(
+        PengelolaLatihan pengelola,
+        Latihan latihan)
     {
         while (!latihan.Selesai)
         {
-            pengelola.Jawab(latihan.SoalSaatIni!.JawabanBenar);
+            pengelola.Jawab(
+                latihan.SoalSaatIni!.JawabanBenar);
+
             pengelola.Lanjutkan();
         }
     }
@@ -139,7 +182,8 @@ public class PengelolaLatihanTests
 
         public void Simpan(HasilBelajar hasilBelajar)
         {
-            throw new PenyimpananProgresException("Simulasi kegagalan penyimpanan.");
+            throw new PenyimpananProgresException(
+                "Simulasi kegagalan penyimpanan.");
         }
     }
 }
