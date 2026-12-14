@@ -32,7 +32,7 @@ public sealed class FormUtama : Form
     private static readonly Color Amber = Color.FromArgb(196, 130, 24);
 
     private const int LebarKonten = 640;
-    private const int LebarAksi = 240;
+    private const int LebarKontenMinimum = 240;
     private const float Kecil = 10f;
     private const float Isi = 12f;
     private const float Sedang = 16f;
@@ -50,7 +50,7 @@ public sealed class FormUtama : Form
         Text = "AljaLearn - Belajar Aljabar";
         StartPosition = FormStartPosition.CenterScreen;
         ClientSize = new Size(1000, 650);
-        MinimumSize = new Size(850, 600);
+        MinimumSize = new Size(520, 420);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Latar;
 
@@ -63,10 +63,9 @@ public sealed class FormUtama : Form
             Padding = new Padding(32, 40, 32, 32),
             BackColor = Latar
         };
-        _konten.Resize += (_, _) => PusatkanKonten();
-        PusatkanKonten();
-
+        _konten.Resize += (_, _) => AturLebarKonten();
         Controls.Add(_konten);
+        AturLebarKonten();
         TampilkanHalamanUtama();
     }
 
@@ -91,10 +90,10 @@ public sealed class FormUtama : Form
             }
             else
             {
-                var baris = TambahBaris();
-                TambahStat(baris, "Skor terakhir", $"{progres.Skor:0.##}", 152, Aksen);
-                TambahStat(baris, "Level selesai", string.Join(", ", progres.LevelSelesai.Select(NamaLevel)), 232);
-                TambahStat(baris, "Tanggal", $"{progres.Tanggal:dd MMM yyyy HH:mm}", 224);
+                var baris = TambahBaris(statistik: true);
+                TambahStat(baris, "Skor terakhir", $"{progres.Skor:0.##}", Aksen);
+                TambahStat(baris, "Level selesai", string.Join(", ", progres.LevelSelesai.Select(NamaLevel)));
+                TambahStat(baris, "Tanggal", $"{progres.Tanggal:dd MMM yyyy HH:mm}");
             }
         }
         catch (PenyimpananProgresException ex)
@@ -227,9 +226,9 @@ public sealed class FormUtama : Form
         TambahLabel("Latihan selesai", Besar, FontStyle.Bold, jarakBawah: 8);
         TambahLabel($"Level: {_namaLevelAktif}", Isi, warna: TeksKedua, jarakBawah: 24);
 
-        var baris = TambahBaris();
-        TambahStat(baris, "Skor", latihan.Skor.ToString(), 312, Aksen, Besar);
-        TambahStat(baris, "Jawaban benar", $"{latihan.JumlahBenar} dari {latihan.TotalSoal}", 312, null, Besar);
+        var baris = TambahBaris(statistik: true);
+        TambahStat(baris, "Skor", latihan.Skor.ToString(), Aksen, Besar);
+        TambahStat(baris, "Jawaban benar", $"{latihan.JumlahBenar} dari {latihan.TotalSoal}", null, Besar);
 
         try
         {
@@ -271,10 +270,10 @@ public sealed class FormUtama : Form
         _konten.ResumeLayout();
     }
 
-    private Label BuatLabel(string teks, float ukuran, bool tebal, Color warna, int lebarMaks = LebarKonten) => new()
+    private Label BuatLabel(string teks, float ukuran, bool tebal, Color warna, int? lebarMaks = null) => new()
     {
         AutoSize = true,
-        MaximumSize = new Size(lebarMaks, 0),
+        MaximumSize = new Size(lebarMaks ?? LebarKontenAktif, 0),
         Text = teks,
         Font = AmbilFont(ukuran, tebal),
         ForeColor = warna,
@@ -297,10 +296,9 @@ public sealed class FormUtama : Form
         {
             Text = teks,
             Font = AmbilFont(Isi, utama),
-            AutoSize = true,
-            MinimumSize = new Size(gaya == GayaTombol.Pilihan ? LebarKonten : LebarAksi, 52),
+            AutoSize = false,
             Margin = new Padding(0, 0, 0, 12),
-            Padding = new Padding(20, 0, 20, 0),
+            Padding = new Padding(20, 8, 20, 8),
             ForeColor = utama ? Color.White : Teks,
             TextAlign = gaya == GayaTombol.Pilihan ? ContentAlignment.MiddleLeft : ContentAlignment.MiddleCenter,
             WarnaDasar = utama ? Aksen : Permukaan,
@@ -311,6 +309,7 @@ public sealed class FormUtama : Form
             WarnaTitik = titik,
             Huruf = huruf
         };
+        tombol.AturUkuranResponsif(LebarKontenAktif);
         tombol.Click += (_, _) => aksi();
         _konten.Controls.Add(tombol);
     }
@@ -318,30 +317,38 @@ public sealed class FormUtama : Form
     private void TambahKartu(string teks, Color? latar = null, Color? warnaTeks = null,
         float ukuran = Isi, bool tebal = false, int jarakBawah = 24)
     {
+        var lebar = LebarKontenAktif;
         var kartu = new KartuBulat
         {
+            Tag = "kartu-konten",
             WarnaIsi = latar ?? Permukaan,
             WarnaGaris = latar is null ? Garis : (Color?)null,
             AutoSize = true,
             AutoSizeMode = AutoSizeMode.GrowAndShrink,
-            MinimumSize = new Size(LebarKonten, 0),
+            MinimumSize = new Size(lebar, 0),
+            MaximumSize = new Size(lebar, 0),
             Padding = new Padding(20),
             Margin = new Padding(0, 0, 0, jarakBawah)
         };
-        var label = BuatLabel(teks, ukuran, tebal, warnaTeks ?? Teks, LebarKonten - 40);
+        var label = BuatLabel(teks, ukuran, tebal, warnaTeks ?? Teks, lebar - 40);
+        label.Tag = "isi-kartu";
         label.Location = new Point(20, 20);
         kartu.Controls.Add(label);
         _konten.Controls.Add(kartu);
     }
 
-    private FlowLayoutPanel TambahBaris(int jarakBawah = 24)
+    private FlowLayoutPanel TambahBaris(int jarakBawah = 24, bool statistik = false)
     {
+        var lebar = LebarKontenAktif;
         var baris = new FlowLayoutPanel
         {
+            Tag = statistik ? "baris-statistik" : "baris-responsif",
             AutoSize = true,
             AutoSizeMode = AutoSizeMode.GrowAndShrink,
             FlowDirection = FlowDirection.LeftToRight,
-            WrapContents = false,
+            WrapContents = true,
+            MinimumSize = new Size(lebar, 0),
+            MaximumSize = new Size(lebar, 0),
             Padding = Padding.Empty,
             Margin = new Padding(0, 0, 0, jarakBawah)
         };
@@ -349,23 +356,27 @@ public sealed class FormUtama : Form
         return baris;
     }
 
-    private void TambahStat(FlowLayoutPanel baris, string label, string nilai, int lebar,
+    private void TambahStat(FlowLayoutPanel baris, string label, string nilai,
         Color? warnaNilai = null, float ukuranNilai = Isi)
     {
+        var lebar = LebarKontenAktif;
         var kartu = new KartuBulat
         {
+            Tag = "kartu-statistik",
             WarnaIsi = Permukaan,
             WarnaGaris = Garis,
-            Size = new Size(lebar, 40 + (int)Math.Ceiling(ukuranNilai * 2.0) + 16),
-            Margin = new Padding(0, 0, 16, 0)
+            AutoSize = false,
+            Margin = new Padding(0, 0, 12, 12)
         };
         var teksLabel = BuatLabel(label, Kecil, false, TeksKedua, lebar - 40);
+        teksLabel.Tag = "label-statistik";
         teksLabel.Location = new Point(20, 16);
         var teksNilai = BuatLabel(nilai, ukuranNilai, true, warnaNilai ?? Teks, lebar - 40);
-        teksNilai.Location = new Point(20, 40);
+        teksNilai.Tag = "nilai-statistik";
         kartu.Controls.Add(teksLabel);
         kartu.Controls.Add(teksNilai);
         baris.Controls.Add(kartu);
+        AturBarisStatistik(baris, lebar);
     }
 
     private void TambahMerek()
@@ -373,6 +384,7 @@ public sealed class FormUtama : Form
         var baris = TambahBaris(8);
         var tanda = new KartuBulat
         {
+            Tag = "ikon-tetap",
             WarnaIsi = Aksen,
             Radius = 12,
             Size = new Size(48, 48),
@@ -404,26 +416,31 @@ public sealed class FormUtama : Form
         lencana.Controls.Add(angka);
         baris.Controls.Add(lencana);
 
-        var isi = BuatLabel(teks, Isi, false, Teks, LebarKonten - 44);
+        var isi = BuatLabel(teks, Isi, false, Teks, LebarKontenAktif - 44);
+        isi.Tag = "teks-langkah";
         isi.Margin = new Padding(0, 4, 0, 0);
         baris.Controls.Add(isi);
     }
 
     private void TambahProgres(int sekarang, int total)
     {
+        var lebar = LebarKontenAktif;
+        var rasioTerisi = total > 0 ? (double)Math.Clamp(sekarang, 0, total) / total : 0d;
         var jalur = new KartuBulat
         {
+            Tag = "jalur-progres",
             WarnaIsi = Garis,
             Radius = 3,
-            Size = new Size(LebarKonten, 6),
+            Size = new Size(lebar, 6),
             Margin = new Padding(0, 0, 0, 24)
         };
         jalur.Controls.Add(new KartuBulat
         {
+            Tag = rasioTerisi,
             WarnaIsi = Aksen,
             Radius = 3,
             Dock = DockStyle.Left,
-            Width = Math.Max(6, total > 0 ? LebarKonten * Math.Clamp(sekarang, 0, total) / total : 0)
+            Width = Math.Max(6, (int)Math.Round(lebar * rasioTerisi))
         });
         _konten.Controls.Add(jalur);
     }
@@ -438,10 +455,118 @@ public sealed class FormUtama : Form
         return font;
     }
 
-    private void PusatkanKonten()
+    private int LebarKontenAktif => Math.Clamp(
+        _konten.ClientSize.Width - 32,
+        LebarKontenMinimum,
+        LebarKonten);
+
+    private void AturLebarKonten()
     {
-        var kiri = Math.Max(32, (_konten.ClientSize.Width - LebarKonten) / 2);
-        _konten.Padding = new Padding(kiri, 40, 32, 32);
+        if (_konten.ClientSize.Width <= 0)
+            return;
+
+        var lebar = LebarKontenAktif;
+        var marginSamping = Math.Max(16, (_konten.ClientSize.Width - lebar) / 2);
+        _konten.Padding = new Padding(marginSamping, 32, marginSamping, 32);
+        foreach (Control kontrol in _konten.Controls)
+            AturUkuranKontrol(kontrol, lebar);
+    }
+
+    private void AturUkuranKontrol(Control kontrol, int lebar)
+    {
+        switch (kontrol)
+        {
+            case TombolBulat tombol:
+                tombol.AturUkuranResponsif(lebar);
+                break;
+
+            case Label label:
+                label.MaximumSize = new Size(Math.Max(120, lebar - label.Margin.Horizontal), 0);
+                break;
+
+            case FlowLayoutPanel baris:
+                baris.MinimumSize = new Size(lebar, 0);
+                baris.MaximumSize = new Size(lebar, 0);
+                baris.WrapContents = true;
+                if (Equals(baris.Tag, "baris-statistik"))
+                {
+                    AturBarisStatistik(baris, lebar);
+                }
+                else
+                {
+                    foreach (Control anak in baris.Controls)
+                    {
+                        if (anak is Label teks && Equals(teks.Tag, "teks-langkah"))
+                            teks.MaximumSize = new Size(Math.Max(120, lebar - 44), 0);
+                        else if (anak is Label merek)
+                            merek.MaximumSize = new Size(Math.Max(120, lebar - 64), 0);
+                    }
+                }
+                break;
+
+            case KartuBulat kartu when Equals(kartu.Tag, "kartu-konten"):
+                kartu.MinimumSize = new Size(lebar, 0);
+                kartu.MaximumSize = new Size(lebar, 0);
+                foreach (Control anak in kartu.Controls)
+                    if (anak is Label isiKartu)
+                        isiKartu.MaximumSize = new Size(Math.Max(120, lebar - 40), 0);
+                kartu.PerformLayout();
+                break;
+
+            case KartuBulat jalur when Equals(jalur.Tag, "jalur-progres"):
+                jalur.Width = lebar;
+                if (jalur.Controls.Count > 0 && jalur.Controls[0] is KartuBulat isi)
+                {
+                    var rasio = isi.Tag is double nilaiRasio
+                        ? Math.Clamp(nilaiRasio, 0d, 1d)
+                        : 0d;
+                    isi.Width = (int)Math.Round(lebar * rasio);
+                }
+                break;
+        }
+    }
+
+    private static void AturBarisStatistik(FlowLayoutPanel baris, int lebar)
+    {
+        var kartu = baris.Controls.OfType<KartuBulat>()
+            .Where(x => Equals(x.Tag, "kartu-statistik"))
+            .ToArray();
+        if (kartu.Length == 0)
+            return;
+
+        var kolom = lebar >= 560 ? Math.Min(3, kartu.Length)
+            : lebar >= 380 ? Math.Min(2, kartu.Length)
+            : 1;
+        const int jarak = 12;
+        var lebarKartu = Math.Max(160, (lebar - jarak * kolom) / kolom);
+        foreach (var item in kartu)
+            AturUkuranKartuStatistik(item, lebarKartu);
+    }
+
+    private static void AturUkuranKartuStatistik(KartuBulat kartu, int lebar)
+    {
+        kartu.Width = lebar;
+        Label? judul = null;
+        Label? nilai = null;
+        foreach (Control anak in kartu.Controls)
+        {
+            if (anak is not Label label)
+                continue;
+
+            label.MaximumSize = new Size(Math.Max(120, lebar - 40), 0);
+            label.PerformLayout();
+            if (Equals(label.Tag, "label-statistik"))
+                judul = label;
+            else if (Equals(label.Tag, "nilai-statistik"))
+                nilai = label;
+        }
+
+        if (judul is null || nilai is null)
+            return;
+
+        judul.Location = new Point(20, 16);
+        nilai.Location = new Point(20, judul.Bottom + 8);
+        kartu.Height = nilai.Bottom + 16;
     }
 
     private static GraphicsPath BuatJalur(Rectangle r, int radius)
@@ -535,6 +660,24 @@ public sealed class FormUtama : Form
             Cursor = Cursors.Hand;
         }
 
+        public void AturUkuranResponsif(int lebar)
+        {
+            var ruangIkon = WarnaTitik is not null ? 22 : Huruf is not null ? 40 : 0;
+            var lebarTeks = Math.Max(80, lebar - Padding.Horizontal - ruangIkon);
+            var opsiUkur = TextFormatFlags.WordBreak
+                | TextFormatFlags.TextBoxControl
+                | TextFormatFlags.NoPadding;
+            var ukuranTeks = TextRenderer.MeasureText(
+                Text,
+                Font,
+                new Size(lebarTeks, int.MaxValue),
+                opsiUkur);
+
+            Width = lebar;
+            Height = Math.Max(52, ukuranTeks.Height + Padding.Vertical + 12);
+            Invalidate();
+        }
+
         protected override void OnMouseEnter(EventArgs e) { _hover = true; Invalidate(); base.OnMouseEnter(e); }
         protected override void OnMouseLeave(EventArgs e) { _hover = false; _tekan = false; Invalidate(); base.OnMouseLeave(e); }
         protected override void OnMouseDown(MouseEventArgs e) { _tekan = true; Invalidate(); base.OnMouseDown(e); }
@@ -585,7 +728,8 @@ public sealed class FormUtama : Form
 
             var rata = TextAlign == ContentAlignment.MiddleLeft ? TextFormatFlags.Left : TextFormatFlags.HorizontalCenter;
             TextRenderer.DrawText(g, Text, Font, teksKotak, ForeColor,
-                rata | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+                rata | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak
+                | TextFormatFlags.TextBoxControl | TextFormatFlags.NoPadding);
         }
     }
 
