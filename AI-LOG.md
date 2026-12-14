@@ -40,7 +40,73 @@ Satu bagian per anggota. Catat setiap penggunaan AI, termasuk untuk memikirkan i
 
 ## Anggota 2 (akun GitHub: 687fayyadh-cell)
 
-- Bagian penggunaan AI anggota ini belum diisi. Anggota yang bersangkutan perlu mencatat penggunaan AI sendiri, atau menulis "tidak memakai AI" bila memang tidak memakai.
+### Pembaruan antarmuka AljaLearn dengan bantuan Claude
+- AI: Claude.
+- Tanggal: 14 Desember 2026.
+
+#### 1. Konsistensi visual dan tata letak
+- Prompt ringkas: Memperbarui gaya visual form agar warna, ukuran huruf, jarak, dan lebar konten konsisten.
+- Bagian bantuan yang dipakai:
+  - Menambahkan palet warna dan ukuran huruf yang digunakan bersama.
+  - Menyesuaikan latar, lebar konten, padding, dan posisi konten agar tampilan lebih rapi.
+- Berkas yang diubah:
+  - `src/Aplikasi/FormUtama.cs`.
+
+#### 2. Halaman utama dan informasi progres
+- Prompt ringkas: Menata halaman utama agar petunjuk penggunaan dan progres belajar mudah dibaca.
+- Bagian bantuan yang dipakai:
+  - Menyusun petunjuk penggunaan menjadi langkah-langkah.
+  - Menampilkan progres terakhir dalam kartu atau ringkasan statistik.
+  - Membuat pesan kondisi progres gagal dibaca lebih jelas.
+- Berkas yang diubah:
+  - `src/Aplikasi/FormUtama.cs`.
+
+#### 3. Pemilihan level dan tampilan soal
+- Prompt ringkas: Memperjelas pemilihan tingkat kesulitan dan penyajian soal latihan.
+- Bagian bantuan yang dipakai:
+  - Menata tombol pilihan tingkat kesulitan dengan penanda warna.
+  - Menambahkan indikator progres soal.
+  - Menata pertanyaan dan pilihan jawaban agar lebih mudah dibaca.
+- Berkas yang diubah:
+  - `src/Aplikasi/FormUtama.cs`.
+
+#### 4. Umpan balik, pembahasan, dan hasil latihan
+- Prompt ringkas: Memperbarui tampilan jawaban, pembahasan, dan ringkasan hasil latihan.
+- Bagian bantuan yang dipakai:
+  - Memberi penanda visual untuk jawaban benar dan belum tepat.
+  - Menampilkan pembahasan dalam kartu.
+  - Merapikan ringkasan skor dan jawaban benar setelah latihan selesai.
+- Berkas yang diubah:
+  - `src/Aplikasi/FormUtama.cs`.
+
+#### 5. Komponen visual pendukung
+- Prompt ringkas: Membuat komponen visual yang dapat digunakan ulang untuk kartu, tombol, lencana, dan indikator progres.
+- Bagian bantuan yang dipakai:
+  - Menambahkan komponen kartu dan tombol dengan sudut membulat serta efek hover dan tekan.
+  - Menambahkan helper untuk menggambar sudut membulat dan mengambil font dari cache.
+- Berkas yang diubah:
+  - `src/Aplikasi/FormUtama.cs`.
+
+- Verifikasi dan batasan:
+  - Patch v2 diterapkan; perubahan pada `FormUtama.cs` mencakup 382 baris ditambahkan dan 54 dihapus.
+  - `git diff --check` tidak menemukan masalah format.
+  - Build awal menemukan 11 error `WFO1000` pada properti komponen WinForms khusus. Perbaikannya dicatat terpisah pada entri ChatGPT di bawah.
+  - Setelah perbaikan analyzer, build aplikasi berhasil dengan 0 warning dan 0 error. Tes otomatis belum berhasil dijalankan karena restore paket NuGet gagal mengakses `api.nuget.org` (`NU1301`).
+  - UI belum dijalankan langsung karena lingkungan pemeriksaan menggunakan macOS, sedangkan aplikasi memakai Windows Forms.
+
+#### 6. Perbaikan analyzer serialisasi WinForms
+- AI: ChatGPT.
+- Prompt ringkas: Memperbaiki error build `WFO1000` tanpa mengubah perilaku inti atau alur UI.
+- Bagian bantuan yang dipakai:
+  - Menentukan properti custom control yang hanya digunakan saat runtime dan tidak perlu diserialisasi designer.
+  - Menambahkan `DesignerSerializationVisibility.Hidden` pada properti tersebut agar aturan serialisasi dinyatakan eksplisit.
+- Berkas yang diubah:
+  - `src/Aplikasi/FormUtama.cs`: menambahkan atribut pada 11 properti di `KartuBulat` dan `TombolBulat`; tidak mengubah perilaku runtime komponen.
+- Verifikasi dan batasan:
+  - `dotnet build src/Aplikasi/Aplikasi.csproj --no-restore -m:1 -p:EnableWindowsTargeting=true -p:UseSharedCompilation=false --verbosity:minimal` berhasil dengan 0 warning dan 0 error.
+  - `git diff --check` berhasil.
+  - Tes otomatis belum dijalankan karena restore paket NuGet gagal mengakses `api.nuget.org` (`NU1301`). UI tetap perlu diuji di Windows.
+
 
 ## Anggota 3 (akun GitHub: rafidalfatin)
 
